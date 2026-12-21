@@ -1,0 +1,33 @@
+{
+  "name": "fsmoad-client-interceptor",
+  "version": "1.0.0",
+  "description": "NPM library that intercepts and include all api requests typed with typescript declarations for API calls for FSMOAD api (files-api).",
+  "keywords": [
+    "fsmoad",
+    "files-api",
+    "interceptor",
+    "client",
+    "consumer",
+    "api",
+    "calls",
+    "endpoints",
+    "types",
+    "interfaces",
+    "models"
+  ],
+  "homepage": "https://github.com/Mother-ofall-Demos/fsmoad-client-interceptor#readme",
+  "bugs": {
+    "url": "https://github.com/Mother-ofall-Demos/fsmoad-client-interceptor/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mother-ofall-Demos/fsmoad-client-interceptor.git"
+  },
+  "license": "MIT",
+  "author": "Anastasios Tsalmas",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
