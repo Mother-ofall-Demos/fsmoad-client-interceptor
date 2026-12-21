@@ -17,3 +17,5 @@ export { FSMOAD_BROWSER_ENVIRONMENT_ERROR_NAME } from './errors/constants/index.
 export { BrowserEnvironmentError as FsmoadBrowserEnvironmentError } from './errors/exceptions/index.ts';
 export { FSMOAD_MISSING_API_CLIENT_CONFIG_ERROR_NAME } from './errors/constants/index.ts';
 export { MissingApiClientConfigError as FsmoadMissingApiClientConfigError } from './errors/exceptions/index.ts';
+export { FSMOAD_ADMIN_RESTRICTED_API_KEY_ERROR_NAME } from './errors/constants/index.ts';
+export { AdminRestrictedApiKeyError as FsmoadAdminRestrictedApiKeyError } from './errors/exceptions/index.ts';
