@@ -8,7 +8,13 @@ export interface ApiClientConfig {
      */
     apiKey: string;
     baseUrl: string;
-    timeoutMs: number;
+
+    /**
+     * The timeout for API requests in milliseconds.
+     *
+     * Defaults to 10000 (10 seconds) if not specified.
+     */
+    timeoutMs?: number;
 
     /**
      * Define if the client should be used in a browser environment.
