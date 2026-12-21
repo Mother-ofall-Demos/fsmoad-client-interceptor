@@ -2,4 +2,16 @@
  * Public entry point for the FSMOAD files-api client.
  * Export client functions, interceptors, and API declarations from this module.
  */
-export {};
+export * as Fsmoad from './fsmoad.ts';
+
+/**
+ * Export directly the FSMOAD API client.
+ */
+export { FsmoadApiClient } from './api/client.service.ts';
+export type { ApiClientConfig as FsmoadApiClientConfig } from './types/index.ts';
+
+/**
+ * Export error constants and exception classes.
+ */
+export { FSMOAD_BROWSER_ENVIRONMENT_ERROR_NAME } from './errors/constants/index.ts';
+export { BrowserEnvironmentError as FsmoadBrowserEnvironmentError } from './errors/exceptions/index.ts';
