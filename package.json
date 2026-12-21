@@ -43,13 +43,15 @@
         "build": "npm run clean && tsc --project tsconfig.build.json",
         "dev": "tsc --project tsconfig.build.json --watch --preserveWatchOutput",
         "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
-        "typecheck": "tsc --noEmit",
+        "tsc": "tsc --noEmit",
         "lint": "eslint . --max-warnings 0",
         "lint:fix": "eslint . --fix --max-warnings 0",
         "format": "prettier . --check",
         "format:fix": "prettier . --write",
-        "check": "npm run typecheck && npm run lint && npm run format",
-        "prepack": "npm run check && npm run build"
+        "check": "npm run tsc && npm run lint && npm run format",
+        "prepack": "npm run check && npm run build",
+        "prepare": "husky",
+        "concurrently": "concurrently"
     },
     "engines": {
         "node": ">=18.0.0"
