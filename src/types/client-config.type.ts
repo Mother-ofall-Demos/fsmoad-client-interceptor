@@ -1,4 +1,11 @@
 export interface ApiClientConfig {
+    /**
+     * The API key used for authenticating requests to the FSMOAD API.
+     *
+     * You should use the application's API key for authentication.
+     *
+     * DON'T use admin API KEYS for this client.
+     */
     apiKey: string;
     baseUrl: string;
     timeoutMs: number;
