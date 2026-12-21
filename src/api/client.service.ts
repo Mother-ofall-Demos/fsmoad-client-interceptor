@@ -6,13 +6,13 @@ import {
     NotHttpsError,
 } from '../errors/exceptions/index.ts';
 import type { ApiClientConfig } from '../types/index.ts';
+import { RequestInterceptorService } from './request-interceptor.service.ts';
 
 export class FsmoadApiClient {
     private readonly _apiKey: string;
     private readonly _baseUrl: string;
     private readonly _timeoutMs: number;
-    private readonly _useInBrowser?: boolean;
-    private readonly _useHttps?: boolean;
+    private readonly _requestInterceptorService: RequestInterceptorService;
 
     constructor(config: ApiClientConfig) {
         // validate the provided configuration
@@ -35,10 +35,15 @@ export class FsmoadApiClient {
 
         // initialize configuration values from the provided config object
         this._apiKey = config.apiKey;
-        this._baseUrl = config.baseUrl;
+        this._baseUrl = config.baseUrl.replace(/\/$/, ''); // remove any trailing slash to be present
         this._timeoutMs = config.timeoutMs ?? 10000;
-        this._useInBrowser = config.useInBrowser ?? false;
-        this._useHttps = config.useHttps ?? true;
+
+        // initialize requests interceptor service (will be injected to all api service instances)
+        this._requestInterceptorService = new RequestInterceptorService(
+            this._apiKey,
+            this._baseUrl,
+            this._timeoutMs,
+        );
     }
 
     private _validateConfig(config: ApiClientConfig) {
