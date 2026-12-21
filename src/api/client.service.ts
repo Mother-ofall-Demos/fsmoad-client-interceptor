@@ -1,6 +1,8 @@
+import { FSMOAD_ADMIN_API_KEY_PREFIX } from '../constants/index.ts';
 import {
     BrowserEnvironmentError,
     MissingApiClientConfigError,
+    AdminRestrictedApiKeyError,
 } from '../errors/exceptions/index.ts';
 import type { ApiClientConfig } from '../types/index.ts';
 
@@ -14,6 +16,11 @@ export class FsmoadApiClient {
     constructor(config: ApiClientConfig) {
         // validate the provided configuration
         this._validateConfig(config);
+
+        // validate that the provided API key is not an admin key
+        if (!this._isAdminApiKey()) {
+            throw new AdminRestrictedApiKeyError();
+        }
 
         // initialize configuration values from the provided config object
         this._apiKey = config.apiKey;
@@ -36,5 +43,9 @@ export class FsmoadApiClient {
         if (missingFields.length > 0) {
             throw new MissingApiClientConfigError(missingFields);
         }
+    }
+
+    private _isAdminApiKey(): boolean {
+        return this._apiKey.startsWith(FSMOAD_ADMIN_API_KEY_PREFIX);
     }
 }
