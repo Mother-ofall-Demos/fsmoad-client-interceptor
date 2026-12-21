@@ -3,6 +3,7 @@ import {
     BrowserEnvironmentError,
     MissingApiClientConfigError,
     AdminRestrictedApiKeyError,
+    NotHttpsError,
 } from '../errors/exceptions/index.ts';
 import type { ApiClientConfig } from '../types/index.ts';
 
@@ -22,24 +23,28 @@ export class FsmoadApiClient {
             throw new AdminRestrictedApiKeyError();
         }
 
+        // check if the client is being used in a browser environment
+        if (config.useInBrowser && this._isBrowserEnvironment()) {
+            throw new BrowserEnvironmentError();
+        }
+
+        // check if the baseUrl is using HTTPS when useHttps is true
+        if (config.useHttps && !this._isHttps(config.baseUrl)) {
+            throw new NotHttpsError();
+        }
+
         // initialize configuration values from the provided config object
         this._apiKey = config.apiKey;
         this._baseUrl = config.baseUrl;
-        this._timeoutMs = config.timeoutMs;
+        this._timeoutMs = config.timeoutMs ?? 10000;
         this._useInBrowser = config.useInBrowser ?? false;
         this._useHttps = config.useHttps ?? true;
-
-        // check if the client is being used in a browser environment
-        if (this._useInBrowser && typeof window === 'undefined') {
-            throw new BrowserEnvironmentError();
-        }
     }
 
     private _validateConfig(config: ApiClientConfig) {
         const missingFields: string[] = [];
         if (!config.apiKey) missingFields.push('apiKey');
         if (!config.baseUrl) missingFields.push('baseUrl');
-        if (!config.timeoutMs) missingFields.push('timeoutMs');
         if (missingFields.length > 0) {
             throw new MissingApiClientConfigError(missingFields);
         }
@@ -47,5 +52,13 @@ export class FsmoadApiClient {
 
     private _isAdminApiKey(apiKey: string): boolean {
         return apiKey.startsWith(FSMOAD_ADMIN_API_KEY_PREFIX);
+    }
+
+    private _isBrowserEnvironment(): boolean {
+        return typeof window !== 'undefined';
+    }
+
+    private _isHttps(baseUrl: string): boolean {
+        return baseUrl.startsWith('https://');
     }
 }
