@@ -48,7 +48,7 @@ export class ApplicationsRequestService
 
     private async _getStorage(): Promise<ApplicationStorageResponse> {
         const response = await this._requestsInterceptorService.request(
-            this._buildUrl(HTTP_METHODS.GET, '/storage'),
+            this._buildUrl(HTTP_METHODS.GET, '1', '/storage'),
         );
 
         if (!response.ok) {
@@ -60,7 +60,7 @@ export class ApplicationsRequestService
 
     private async _getUsedStorage(): Promise<ApplicationUsedStorageResponse> {
         const response = await this._requestsInterceptorService.request(
-            this._buildUrl(HTTP_METHODS.GET, '/storage/used'),
+            this._buildUrl(HTTP_METHODS.GET, '1', '/storage/used'),
         );
 
         if (!response.ok) {
@@ -72,7 +72,7 @@ export class ApplicationsRequestService
 
     private async _getReservedStorage(): Promise<ApplicationReservedStorageResponse> {
         const response = await this._requestsInterceptorService.request(
-            this._buildUrl(HTTP_METHODS.GET, '/storage/restored'),
+            this._buildUrl(HTTP_METHODS.GET, '1', '/storage/reserved'),
         );
 
         if (!response.ok) {

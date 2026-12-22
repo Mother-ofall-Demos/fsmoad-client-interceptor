@@ -10,8 +10,8 @@ export class BaseRequestService {
         this._routesPrefix = routesPrefix;
     }
 
-    protected _buildUrl(method: HttpMethod, path: string): RequestUrl {
-        return `${method} ${this._routesPrefix}${path}`;
+    protected _buildUrl(method: HttpMethod, version: '1', path: string): RequestUrl {
+        return `${method} ${this._routesPrefix}/v${version}${path}`;
     }
 
     protected async _buildApiError(response: Response): Promise<ApiResponseError> {

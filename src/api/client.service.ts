@@ -16,7 +16,9 @@ export class FsmoadApiClient {
     private readonly _requestInterceptorService: RequestInterceptorService;
 
     // exported API calls
-    public readonly applications: ApplicationsRequestService['calls'];
+    public readonly v1: {
+        readonly applications: ApplicationsRequestService['calls'];
+    };
 
     constructor(config: ApiClientConfig) {
         // validate the provided configuration
@@ -54,9 +56,15 @@ export class FsmoadApiClient {
         );
 
         // initialize API calls
-        this.applications = new ApplicationsRequestService({
-            requestsInterceptorService: this._requestInterceptorService,
-        }).calls;
+        this.v1 = this._initializeV1ApiCalls();
+    }
+
+    private _initializeV1ApiCalls() {
+        return {
+            applications: new ApplicationsRequestService({
+                requestsInterceptorService: this._requestInterceptorService,
+            }).calls,
+        };
     }
 
     private _validateConfig(config: ApiClientConfig) {
