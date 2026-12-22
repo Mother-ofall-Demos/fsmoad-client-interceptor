@@ -7,13 +7,16 @@ import {
 } from '../errors/exceptions/index.ts';
 import type { ApiClientConfig } from '../types/index.ts';
 import { RequestInterceptorService } from './request-interceptor.service.ts';
+import { ApplicationsRequestService } from './requests/applications.service.ts';
 
 export class FsmoadApiClient {
     private readonly _apiKey: string;
     private readonly _baseUrl: string;
     private readonly _timeoutMs: number;
-    // @ts-expect-error: initialized for injection into API service instances
     private readonly _requestInterceptorService: RequestInterceptorService;
+
+    // exported API calls
+    public readonly applications: ApplicationsRequestService['calls'];
 
     constructor(config: ApiClientConfig) {
         // validate the provided configuration
@@ -49,6 +52,11 @@ export class FsmoadApiClient {
             this._baseUrl,
             this._timeoutMs,
         );
+
+        // initialize API calls
+        this.applications = new ApplicationsRequestService({
+            requestsInterceptorService: this._requestInterceptorService,
+        }).calls;
     }
 
     private _validateConfig(config: ApiClientConfig) {
