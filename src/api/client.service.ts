@@ -33,7 +33,8 @@ export class FsmoadApiClient {
         }
 
         // check if the baseUrl is using HTTPS when useHttps is true
-        if (config.useHttps && !this._isHttps(config.baseUrl)) {
+        const useHttpsSetting = typeof config.useHttps === 'boolean' ? config.useHttps : true;
+        if (useHttpsSetting && !this._isHttps(config.baseUrl)) {
             throw new NotHttpsError();
         }
 
