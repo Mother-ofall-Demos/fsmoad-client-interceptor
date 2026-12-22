@@ -5,3 +5,4 @@ export { FSMOAD_NOT_HTTPS_ERROR_NAME } from './error-names.constant.ts';
 export { FSMOAD_INVALID_REQUEST_URL_ERROR_NAME } from './error-names.constant.ts';
 export { FSMOAD_UNSUPPORTED_HTTP_METHOD_ERROR_NAME } from './error-names.constant.ts';
 export { FSMOAD_MISSING_PATH_PARAMETER_ERROR_NAME } from './error-names.constant.ts';
+export { FSMOAD_API_RESPONSE_ERROR_NAME } from './error-names.constant.ts';

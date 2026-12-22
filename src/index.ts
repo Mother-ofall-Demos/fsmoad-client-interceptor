@@ -9,6 +9,10 @@ export * as Fsmoad from './fsmoad.ts';
  */
 export { FsmoadApiClient } from './api/client.service.ts';
 export type { ApiClientConfig as FsmoadApiClientConfig } from './types/index.ts';
+export type {
+    ApiErrorResponse as FsmoadApiErrorResponse,
+    ApplicationStorageResponse as FsmoadApplicationStorageResponse,
+} from './models/index.ts';
 
 /**
  * Export error constants and exception classes.
@@ -27,3 +31,5 @@ export { FSMOAD_UNSUPPORTED_HTTP_METHOD_ERROR_NAME } from './errors/constants/in
 export { UnsupportedHttpMethodError as FsmoadUnsupportedHttpMethodError } from './errors/exceptions/index.ts';
 export { FSMOAD_MISSING_PATH_PARAMETER_ERROR_NAME } from './errors/constants/index.ts';
 export { MissingPathParameterError as FsmoadMissingPathParameterError } from './errors/exceptions/index.ts';
+export { FSMOAD_API_RESPONSE_ERROR_NAME } from './errors/constants/index.ts';
+export { ApiResponseError as FsmoadApiResponseError } from './errors/exceptions/index.ts';
