@@ -12,6 +12,7 @@ export class FsmoadApiClient {
     private readonly _apiKey: string;
     private readonly _baseUrl: string;
     private readonly _timeoutMs: number;
+    // @ts-expect-error: initialized for injection into API service instances
     private readonly _requestInterceptorService: RequestInterceptorService;
 
     constructor(config: ApiClientConfig) {
