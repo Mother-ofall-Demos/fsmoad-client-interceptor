@@ -21,3 +21,9 @@ export { FSMOAD_ADMIN_RESTRICTED_API_KEY_ERROR_NAME } from './errors/constants/i
 export { AdminRestrictedApiKeyError as FsmoadAdminRestrictedApiKeyError } from './errors/exceptions/index.ts';
 export { FSMOAD_NOT_HTTPS_ERROR_NAME } from './errors/constants/index.ts';
 export { NotHttpsError as FsmoadNotHttpsError } from './errors/exceptions/index.ts';
+export { FSMOAD_INVALID_REQUEST_URL_ERROR_NAME } from './errors/constants/index.ts';
+export { InvalidRequestUrlError as FsmoadInvalidRequestUrlError } from './errors/exceptions/index.ts';
+export { FSMOAD_UNSUPPORTED_HTTP_METHOD_ERROR_NAME } from './errors/constants/index.ts';
+export { UnsupportedHttpMethodError as FsmoadUnsupportedHttpMethodError } from './errors/exceptions/index.ts';
+export { FSMOAD_MISSING_PATH_PARAMETER_ERROR_NAME } from './errors/constants/index.ts';
+export { MissingPathParameterError as FsmoadMissingPathParameterError } from './errors/exceptions/index.ts';
