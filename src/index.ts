@@ -15,6 +15,9 @@ export type {
     ApplicationReservedStorageResponse as FsmoadApplicationReservedStorageResponse,
     ApplicationStorageResponse as FsmoadApplicationStorageResponse,
     ApplicationUsedStorageResponse as FsmoadApplicationUsedStorageResponse,
+    HealthComponent as FsmoadHealthComponent,
+    HealthResponse as FsmoadHealthResponse,
+    HealthStatus as FsmoadHealthStatus,
 } from './models/index.ts';
 
 /**
