@@ -2,4 +2,28 @@
  * Public entry point for the FSMOAD files-api client.
  * Export client functions, interceptors, and API declarations from this module.
  */
-export {};
+export * as Fsmoad from './fsmoad.ts';
+
+/**
+ * Export directly the FSMOAD API client.
+ */
+export { FsmoadApiClient } from './api/client.service.ts';
+export type { ApiClientConfig as FsmoadApiClientConfig } from './types/index.ts';
+
+/**
+ * Export error constants and exception classes.
+ */
+export { FSMOAD_BROWSER_ENVIRONMENT_ERROR_NAME } from './errors/constants/index.ts';
+export { BrowserEnvironmentError as FsmoadBrowserEnvironmentError } from './errors/exceptions/index.ts';
+export { FSMOAD_MISSING_API_CLIENT_CONFIG_ERROR_NAME } from './errors/constants/index.ts';
+export { MissingApiClientConfigError as FsmoadMissingApiClientConfigError } from './errors/exceptions/index.ts';
+export { FSMOAD_ADMIN_RESTRICTED_API_KEY_ERROR_NAME } from './errors/constants/index.ts';
+export { AdminRestrictedApiKeyError as FsmoadAdminRestrictedApiKeyError } from './errors/exceptions/index.ts';
+export { FSMOAD_NOT_HTTPS_ERROR_NAME } from './errors/constants/index.ts';
+export { NotHttpsError as FsmoadNotHttpsError } from './errors/exceptions/index.ts';
+export { FSMOAD_INVALID_REQUEST_URL_ERROR_NAME } from './errors/constants/index.ts';
+export { InvalidRequestUrlError as FsmoadInvalidRequestUrlError } from './errors/exceptions/index.ts';
+export { FSMOAD_UNSUPPORTED_HTTP_METHOD_ERROR_NAME } from './errors/constants/index.ts';
+export { UnsupportedHttpMethodError as FsmoadUnsupportedHttpMethodError } from './errors/exceptions/index.ts';
+export { FSMOAD_MISSING_PATH_PARAMETER_ERROR_NAME } from './errors/constants/index.ts';
+export { MissingPathParameterError as FsmoadMissingPathParameterError } from './errors/exceptions/index.ts';
