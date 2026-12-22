@@ -1,9 +1,19 @@
 import type { ApplicationStorageResponse } from '../../models/index.ts';
+import type { RequestServicePort } from '../../ports/index.ts';
 import { HTTP_METHODS } from '../../types/http-methods.type.ts';
 import type { RequestInterceptorService } from '../request-interceptor.service.ts';
 import { BaseRequestService } from './base.service.ts';
 
-export class ApplicationsRequestService extends BaseRequestService {
+type ApplicationsCalls = {
+    get: {
+        storage: () => Promise<ApplicationStorageResponse>;
+    };
+};
+
+export class ApplicationsRequestService
+    extends BaseRequestService
+    implements RequestServicePort<ApplicationsCalls>
+{
     private readonly _requestsInterceptorService: RequestInterceptorService;
 
     constructor({
@@ -15,7 +25,7 @@ export class ApplicationsRequestService extends BaseRequestService {
         this._requestsInterceptorService = requestsInterceptorService;
     }
 
-    public get calls() {
+    public get calls(): ApplicationsCalls {
         return {
             get: {
                 storage: this._getStorage.bind(this),
