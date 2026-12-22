@@ -1,4 +1,5 @@
 import type {
+    ApplicationReservedStorageResponse,
     ApplicationStorageResponse,
     ApplicationUsedStorageResponse,
 } from '../../models/index.ts';
@@ -12,6 +13,7 @@ type ApplicationsCalls = {
         storage: {
             (): Promise<ApplicationStorageResponse>;
             used: () => Promise<ApplicationUsedStorageResponse>;
+            reserved: () => Promise<ApplicationReservedStorageResponse>;
         };
     };
 };
@@ -34,6 +36,7 @@ export class ApplicationsRequestService
     public get calls(): ApplicationsCalls {
         const storage = Object.assign(this._getStorage.bind(this), {
             used: this._getUsedStorage.bind(this),
+            reserved: this._getReservedStorage.bind(this),
         });
 
         return {
@@ -65,5 +68,17 @@ export class ApplicationsRequestService
         }
 
         return (await response.json()) as ApplicationUsedStorageResponse;
+    }
+
+    private async _getReservedStorage(): Promise<ApplicationReservedStorageResponse> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.GET, '/storage/restored'),
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as ApplicationReservedStorageResponse;
     }
 }

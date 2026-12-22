@@ -1,5 +1,6 @@
 export type { ApiErrorResponse } from './api-error-response.model.ts';
 export type { ApplicationStorageResponse } from './applications/responses/storage.model.ts';
 export type { ApplicationUsedStorageResponse } from './applications/responses/used-storage.model.ts';
+export type { ApplicationReservedStorageResponse } from './applications/responses/reserved-storage.model.ts';
 
 export * as applications from './applications/index.ts';

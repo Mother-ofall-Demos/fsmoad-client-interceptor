@@ -11,6 +11,7 @@ export { FsmoadApiClient } from './api/client.service.ts';
 export type { ApiClientConfig as FsmoadApiClientConfig } from './types/index.ts';
 export type {
     ApiErrorResponse as FsmoadApiErrorResponse,
+    ApplicationReservedStorageResponse as FsmoadApplicationReservedStorageResponse,
     ApplicationStorageResponse as FsmoadApplicationStorageResponse,
     ApplicationUsedStorageResponse as FsmoadApplicationUsedStorageResponse,
 } from './models/index.ts';
