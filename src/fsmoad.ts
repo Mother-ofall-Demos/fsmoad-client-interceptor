@@ -6,6 +6,9 @@ export type {
     ApplicationReservedStorageResponse,
     ApplicationStorageResponse,
     ApplicationUsedStorageResponse,
+    HealthComponent,
+    HealthResponse,
+    HealthStatus,
 } from './models/index.ts';
 
 export * as models from './models/index.ts';

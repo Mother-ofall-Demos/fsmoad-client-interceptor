@@ -3,5 +3,11 @@ export type { ApplicationStorageResponse } from './applications/responses/storag
 export type { ApplicationUsedStorageResponse } from './applications/responses/used-storage.model.ts';
 export type { ApplicationReservedStorageResponse } from './applications/responses/reserved-storage.model.ts';
 export type { ApplicationQuotaStorageResponse } from './applications/responses/quota-storage.model.ts';
+export type {
+    HealthComponent,
+    HealthResponse,
+    HealthStatus,
+} from './health/responses/health.model.ts';
 
 export * as applications from './applications/index.ts';
+export * as health from './health/index.ts';
