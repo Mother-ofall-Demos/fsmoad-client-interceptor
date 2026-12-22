@@ -9,8 +9,10 @@ import { BaseRequestService } from './base.service.ts';
 
 type ApplicationsCalls = {
     get: {
-        storage: () => Promise<ApplicationStorageResponse>;
-        usedStorage: () => Promise<ApplicationUsedStorageResponse>;
+        storage: {
+            (): Promise<ApplicationStorageResponse>;
+            used: () => Promise<ApplicationUsedStorageResponse>;
+        };
     };
 };
 
@@ -30,10 +32,13 @@ export class ApplicationsRequestService
     }
 
     public get calls(): ApplicationsCalls {
+        const storage = Object.assign(this._getStorage.bind(this), {
+            used: this._getUsedStorage.bind(this),
+        });
+
         return {
             get: {
-                storage: this._getStorage.bind(this),
-                usedStorage: this._getUsedStorage.bind(this),
+                storage,
             },
         };
     }
