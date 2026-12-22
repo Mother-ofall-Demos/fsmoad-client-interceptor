@@ -25,7 +25,10 @@ export class FsmoadApiClient {
         }
 
         // check if the client is being used in a browser environment
-        if (config.useInBrowser && this._isBrowserEnvironment()) {
+        if (
+            (config.useInBrowser && !this._isBrowserEnvironment()) ||
+            (!config.useInBrowser && this._isBrowserEnvironment())
+        ) {
             throw new BrowserEnvironmentError();
         }
 
