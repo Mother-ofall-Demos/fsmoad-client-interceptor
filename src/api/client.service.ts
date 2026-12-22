@@ -20,7 +20,7 @@ export class FsmoadApiClient {
         this._validateConfig(config);
 
         // validate that the provided API key is not an admin key
-        if (!this._isAdminApiKey(config.apiKey)) {
+        if (this._isAdminApiKey(config.apiKey)) {
             throw new AdminRestrictedApiKeyError();
         }
 
