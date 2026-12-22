@@ -1,4 +1,5 @@
 import type {
+    ApplicationQuotaStorageResponse,
     ApplicationReservedStorageResponse,
     ApplicationStorageResponse,
     ApplicationUsedStorageResponse,
@@ -14,6 +15,7 @@ type ApplicationsCalls = {
             (): Promise<ApplicationStorageResponse>;
             used: () => Promise<ApplicationUsedStorageResponse>;
             reserved: () => Promise<ApplicationReservedStorageResponse>;
+            quota: () => Promise<ApplicationQuotaStorageResponse>;
         };
     };
 };
@@ -37,6 +39,7 @@ export class ApplicationsRequestService
         const storage = Object.assign(this._getStorage.bind(this), {
             used: this._getUsedStorage.bind(this),
             reserved: this._getReservedStorage.bind(this),
+            quota: this._getQuotaStorage.bind(this),
         });
 
         return {
@@ -80,5 +83,17 @@ export class ApplicationsRequestService
         }
 
         return (await response.json()) as ApplicationReservedStorageResponse;
+    }
+
+    private async _getQuotaStorage(): Promise<ApplicationQuotaStorageResponse> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.GET, '1', '/storage/quota'),
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as ApplicationQuotaStorageResponse;
     }
 }

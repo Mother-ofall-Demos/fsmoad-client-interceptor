@@ -2,6 +2,7 @@ export { FsmoadApiClient as ApiClient } from './api/client.service.ts';
 export type { ApiClientConfig } from './types/index.ts';
 export type {
     ApiErrorResponse,
+    ApplicationQuotaStorageResponse,
     ApplicationReservedStorageResponse,
     ApplicationStorageResponse,
     ApplicationUsedStorageResponse,
