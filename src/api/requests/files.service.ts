@@ -1,4 +1,10 @@
-import type { FilesResponse, GetFilesRequest } from '../../models/index.ts';
+import type {
+    FileResponse,
+    FilesResponse,
+    GetFilesRequest,
+    UploadFileMultipartRequestBody,
+    UploadFileRequest,
+} from '../../models/index.ts';
 import type { RequestServicePort } from '../../ports/request-service.port.ts';
 import { HTTP_METHODS } from '../../types/http-methods.type.ts';
 import type { RequestInterceptorService } from '../request-interceptor.service.ts';
@@ -6,6 +12,7 @@ import { BaseRequestService } from './base.service.ts';
 
 type FilesCalls = {
     get: (params?: GetFilesRequest) => Promise<FilesResponse>;
+    post: (params: UploadFileRequest) => Promise<FileResponse>;
 };
 
 export class FilesRequestService
@@ -26,6 +33,7 @@ export class FilesRequestService
     public get calls(): FilesCalls {
         return {
             get: this._getAllFiles.bind(this),
+            post: this._uploadFile.bind(this),
         };
     }
 
@@ -40,5 +48,42 @@ export class FilesRequestService
         }
 
         return (await response.json()) as FilesResponse;
+    }
+
+    private async _uploadFile(params: UploadFileRequest): Promise<FileResponse> {
+        let body: Blob | BufferSource | FormData;
+        if ('file' in params.body) {
+            body = new FormData();
+            body.append('workspaceId', params.body.workspaceId);
+            body.append('name', params.body.name);
+            body.append('namespace', params.body.namespace);
+            body.append(
+                'file',
+                await this._toUploadBlob(params.body.file),
+                params.body.file.name ?? 'blob',
+            );
+        } else {
+            body =
+                params.body instanceof ArrayBuffer || ArrayBuffer.isView(params.body)
+                    ? params.body
+                    : await this._toUploadBlob(params.body);
+        }
+
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.POST, '1', ''),
+            { ...params, body },
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as FileResponse;
+    }
+
+    private async _toUploadBlob(file: UploadFileMultipartRequestBody['file']): Promise<Blob> {
+        return file instanceof Blob
+            ? file
+            : new Blob([await file.arrayBuffer()], { type: file.type });
     }
 }

@@ -7,6 +7,13 @@ export type { ApplicationReservedStorageResponse } from './applications/response
 export type { ApplicationQuotaStorageResponse } from './applications/responses/quota-storage.model.ts';
 export type { FileStatus } from '../types/files/index.ts';
 export type { GetFilesRequest, GetFilesRequestQuery } from './files/requests/get-files.model.ts';
+export type {
+    UploadFileRequest,
+    UploadFileMultipartRequestBody,
+    UploadFileBinaryRequestBody,
+    UploadFileRequestHeaders,
+    UploadFileRequestQuery,
+} from './files/requests/upload-file.model.ts';
 export type { FileResponse, FilesResponse } from './files/responses/files.model.ts';
 export type {
     HealthComponent,

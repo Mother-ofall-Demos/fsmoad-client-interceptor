@@ -2,3 +2,10 @@ export type {
     GetFilesRequest as GetFiles,
     GetFilesRequestQuery as GetFilesQuery,
 } from './get-files.model.ts';
+export type {
+    UploadFileRequest as UploadFile,
+    UploadFileMultipartRequestBody as UploadFileMultipartBody,
+    UploadFileBinaryRequestBody as UploadFileBinaryBody,
+    UploadFileRequestHeaders as UploadFileHeaders,
+    UploadFileRequestQuery as UploadFileQuery,
+} from './upload-file.model.ts';
