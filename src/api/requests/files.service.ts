@@ -5,6 +5,7 @@ import type {
     GetFileByIdRequest,
     GetFileContentRequest,
     GetFilesRequest,
+    HeadFileContentRequest,
     UpdateFileByIdRequest,
     UploadFileMultipartRequestBody,
     UploadFileRequest,
@@ -21,6 +22,12 @@ type FilesCalls = {
             (params: GetFileByIdRequest): Promise<FileResponse>;
             /** Returns the unread content response, including download headers. */
             content: (params: GetFileContentRequest) => Promise<Response>;
+        };
+    };
+    head: {
+        byId: {
+            /** Returns the content headers without reading file bytes. */
+            content: (params: HeadFileContentRequest) => Promise<Response>;
         };
     };
     post: (params: UploadFileRequest) => Promise<FileResponse>;
@@ -53,6 +60,11 @@ export class FilesRequestService
 
         return {
             get,
+            head: {
+                byId: {
+                    content: this._headFileContent.bind(this),
+                },
+            },
             post: this._uploadFile.bind(this),
             patch: this._updateFileById.bind(this),
             delete: this._deleteFileById.bind(this),
@@ -93,6 +105,19 @@ export class FilesRequestService
 
         if (!response.ok) {
             throw await this._buildApiError(response);
+        }
+
+        return response;
+    }
+
+    private async _headFileContent(params: HeadFileContentRequest): Promise<Response> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.HEAD, '1', '/:fileId/content'),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response, { readBody: false });
         }
 
         return response;

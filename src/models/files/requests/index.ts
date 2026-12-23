@@ -10,6 +10,10 @@ export type {
     GetFilesRequestQuery as GetFilesQuery,
 } from './get-files.model.ts';
 export type {
+    HeadFileContentRequest as HeadFileContent,
+    HeadFileContentRequestQuery as HeadFileContentQuery,
+} from './head-file-content.model.ts';
+export type {
     UpdateFileByIdRequest as UpdateFileById,
     UpdateFileByIdRequestBody as UpdateFileByIdBody,
     UpdateFileByIdRequestQuery as UpdateFileByIdQuery,
