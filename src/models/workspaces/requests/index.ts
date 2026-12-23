@@ -4,3 +4,7 @@ export type {
     CreateWorkspaceRequestQuery as CreateWorkspaceQuery,
 } from './create-workspace.model.ts';
 export type { GetWorkspaceByIdRequest as GetWorkspaceById } from './get-workspace-by-id.model.ts';
+export type {
+    UpdateWorkspaceByIdRequest as UpdateWorkspaceById,
+    UpdateWorkspaceByIdRequestBody as UpdateWorkspaceByIdBody,
+} from './update-workspace-by-id.model.ts';

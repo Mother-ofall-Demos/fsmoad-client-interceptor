@@ -13,6 +13,8 @@ export type {
     HealthComponent,
     HealthResponse,
     HealthStatus,
+    UpdateWorkspaceByIdRequest,
+    UpdateWorkspaceByIdRequestBody,
     WorkspaceResponse,
     WorkspacesResponse,
 } from './models/index.ts';

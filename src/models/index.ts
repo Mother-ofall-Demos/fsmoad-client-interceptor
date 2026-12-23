@@ -15,6 +15,10 @@ export type {
 } from './workspaces/requests/create-workspace.model.ts';
 export type { GetWorkspaceByIdRequest } from './workspaces/requests/get-workspace-by-id.model.ts';
 export type {
+    UpdateWorkspaceByIdRequest,
+    UpdateWorkspaceByIdRequestBody,
+} from './workspaces/requests/update-workspace-by-id.model.ts';
+export type {
     WorkspaceResponse,
     WorkspacesResponse,
 } from './workspaces/responses/workspaces.model.ts';
