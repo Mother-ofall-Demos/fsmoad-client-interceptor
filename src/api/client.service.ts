@@ -9,6 +9,7 @@ import type { ApiClientConfig } from '../types/index.ts';
 import { RequestInterceptorService } from './request-interceptor.service.ts';
 import { ApplicationsRequestService } from './requests/applications.service.ts';
 import { HealthRequestsService } from './requests/health.service.ts';
+import { WorkspacesRequestService } from './requests/workspaces.service.ts';
 
 export class FsmoadApiClient {
     private readonly _apiKey: string;
@@ -20,6 +21,7 @@ export class FsmoadApiClient {
     public readonly health: HealthRequestsService['calls'];
     public readonly v1: {
         readonly applications: ApplicationsRequestService['calls'];
+        readonly workspaces: WorkspacesRequestService['calls'];
     };
 
     constructor(config: ApiClientConfig) {
@@ -67,6 +69,10 @@ export class FsmoadApiClient {
     private _initializeV1ApiCalls() {
         return {
             applications: new ApplicationsRequestService({
+                requestsInterceptorService: this._requestInterceptorService,
+            }).calls,
+
+            workspaces: new WorkspacesRequestService({
                 requestsInterceptorService: this._requestInterceptorService,
             }).calls,
         };

@@ -8,6 +8,45 @@ export type {
     HealthResponse,
     HealthStatus,
 } from './health/responses/health.model.ts';
+export type {
+    CreateWorkspaceRequest,
+    CreateWorkspaceRequestBody,
+    CreateWorkspaceRequestQuery,
+} from './workspaces/requests/create-workspace.model.ts';
+export type {
+    DeleteWorkspaceByIdRequest,
+    DeleteWorkspaceByIdRequestBody,
+} from './workspaces/requests/delete-workspace-by-id.model.ts';
+export type { GetWorkspaceByIdRequest } from './workspaces/requests/get-workspace-by-id.model.ts';
+export type {
+    GetWorkspaceNameExistsRequest,
+    GetWorkspaceNameExistsRequestQuery,
+} from './workspaces/requests/get-workspace-name-exists.model.ts';
+export type {
+    GetWorkspaceSlugExistsRequest,
+    GetWorkspaceSlugExistsRequestQuery,
+} from './workspaces/requests/get-workspace-slug-exists.model.ts';
+export type {
+    UpdateWorkspaceByIdRequest,
+    UpdateWorkspaceByIdRequestBody,
+} from './workspaces/requests/update-workspace-by-id.model.ts';
+export type {
+    UpdateWorkspaceNameRequest,
+    UpdateWorkspaceNameRequestBody,
+    UpdateWorkspaceNameRequestQuery,
+} from './workspaces/requests/update-workspace-name.model.ts';
+export type {
+    UpdateWorkspaceSlugRequest,
+    UpdateWorkspaceSlugRequestBody,
+    UpdateWorkspaceSlugRequestQuery,
+} from './workspaces/requests/update-workspace-slug.model.ts';
+export type { WorkspaceNameExistsResponse } from './workspaces/responses/name-exists.model.ts';
+export type { WorkspaceSlugExistsResponse } from './workspaces/responses/slug-exists.model.ts';
+export type {
+    WorkspaceResponse,
+    WorkspacesResponse,
+} from './workspaces/responses/workspaces.model.ts';
 
 export * as applications from './applications/index.ts';
 export * as health from './health/index.ts';
+export * as workspaces from './workspaces/index.ts';

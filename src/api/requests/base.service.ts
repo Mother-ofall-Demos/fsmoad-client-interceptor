@@ -12,7 +12,7 @@ export class BaseRequestService {
 
     protected _buildUrl(method: HttpMethod, version: '1' | undefined, path: string): RequestUrl {
         const versionPrefix = version === undefined ? '' : `/v${version}`;
-        return `${method} ${this._routesPrefix}${versionPrefix}${path}`;
+        return `${method} ${versionPrefix}${this._routesPrefix}${path}`;
     }
 
     protected async _buildApiError(response: Response): Promise<ApiResponseError> {
