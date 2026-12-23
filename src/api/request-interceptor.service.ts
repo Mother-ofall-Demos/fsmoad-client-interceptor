@@ -128,8 +128,8 @@ export class RequestInterceptorService {
             `${this._baseUrl.replace(/\/+$/, '')}/${url.replace(/^\/+/, '')}`,
         );
         requestUrl.pathname = requestUrl.pathname.replace(
-            /\/:([A-Za-z_]\w*)(?=\/|$)/g,
-            (_placeholder, name: string) => {
+            /([/.]):([A-Za-z_]\w*)(?=[/.]|$)/g,
+            (_placeholder, prefix: string, name: string) => {
                 const value = params?.path?.[name];
                 if (
                     !Object.hasOwn(params?.path ?? {}, name) ||
@@ -139,7 +139,7 @@ export class RequestInterceptorService {
                     throw new MissingPathParameterError(name);
                 }
 
-                return `/${encodeURIComponent(String(value))}`;
+                return `${prefix}${encodeURIComponent(String(value))}`;
             },
         );
 
