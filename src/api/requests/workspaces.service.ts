@@ -3,6 +3,7 @@ import type {
     DeleteWorkspaceByIdRequest,
     GetWorkspaceByIdRequest,
     UpdateWorkspaceByIdRequest,
+    UpdateWorkspaceNameRequest,
     WorkspaceResponse,
     WorkspacesResponse,
 } from '../../models/index.ts';
@@ -18,6 +19,9 @@ type WorkspacesCalls = {
     };
     post: (params: CreateWorkspaceRequest) => Promise<WorkspaceResponse>;
     put: (params: UpdateWorkspaceByIdRequest) => Promise<WorkspaceResponse>;
+    patch: {
+        name: (params: UpdateWorkspaceNameRequest) => Promise<WorkspaceResponse>;
+    };
     delete: (params: DeleteWorkspaceByIdRequest) => Promise<void>;
 };
 
@@ -45,6 +49,9 @@ export class WorkspacesRequestService
             get,
             post: this._createWorkspace.bind(this),
             put: this._updateWorkspaceById.bind(this),
+            patch: {
+                name: this._updateWorkspaceName.bind(this),
+            },
             delete: this._deleteWorkspaceById.bind(this),
         };
     }
@@ -92,6 +99,21 @@ export class WorkspacesRequestService
     ): Promise<WorkspaceResponse> {
         const response = await this._requestsInterceptorService.request(
             this._buildUrl(HTTP_METHODS.PUT, '1', '/:workspaceId'),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as WorkspaceResponse;
+    }
+
+    private async _updateWorkspaceName(
+        params: UpdateWorkspaceNameRequest,
+    ): Promise<WorkspaceResponse> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.PATCH, '1', '/:workspaceId/name'),
             params,
         );
 

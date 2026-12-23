@@ -23,6 +23,11 @@ export type {
     UpdateWorkspaceByIdRequestBody,
 } from './workspaces/requests/update-workspace-by-id.model.ts';
 export type {
+    UpdateWorkspaceNameRequest,
+    UpdateWorkspaceNameRequestBody,
+    UpdateWorkspaceNameRequestQuery,
+} from './workspaces/requests/update-workspace-name.model.ts';
+export type {
     WorkspaceResponse,
     WorkspacesResponse,
 } from './workspaces/responses/workspaces.model.ts';

@@ -26,6 +26,9 @@ export type {
     HealthStatus as FsmoadHealthStatus,
     UpdateWorkspaceByIdRequest as FsmoadUpdateWorkspaceByIdRequest,
     UpdateWorkspaceByIdRequestBody as FsmoadUpdateWorkspaceByIdRequestBody,
+    UpdateWorkspaceNameRequest as FsmoadUpdateWorkspaceNameRequest,
+    UpdateWorkspaceNameRequestBody as FsmoadUpdateWorkspaceNameRequestBody,
+    UpdateWorkspaceNameRequestQuery as FsmoadUpdateWorkspaceNameRequestQuery,
     WorkspaceResponse as FsmoadWorkspaceResponse,
     WorkspacesResponse as FsmoadWorkspacesResponse,
 } from './models/index.ts';

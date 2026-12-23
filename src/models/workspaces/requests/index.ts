@@ -12,3 +12,8 @@ export type {
     UpdateWorkspaceByIdRequest as UpdateWorkspaceById,
     UpdateWorkspaceByIdRequestBody as UpdateWorkspaceByIdBody,
 } from './update-workspace-by-id.model.ts';
+export type {
+    UpdateWorkspaceNameRequest as UpdateWorkspaceName,
+    UpdateWorkspaceNameRequestBody as UpdateWorkspaceNameBody,
+    UpdateWorkspaceNameRequestQuery as UpdateWorkspaceNameQuery,
+} from './update-workspace-name.model.ts';

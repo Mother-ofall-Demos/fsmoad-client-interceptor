@@ -17,6 +17,9 @@ export type {
     HealthStatus,
     UpdateWorkspaceByIdRequest,
     UpdateWorkspaceByIdRequestBody,
+    UpdateWorkspaceNameRequest,
+    UpdateWorkspaceNameRequestBody,
+    UpdateWorkspaceNameRequestQuery,
     WorkspaceResponse,
     WorkspacesResponse,
 } from './models/index.ts';
