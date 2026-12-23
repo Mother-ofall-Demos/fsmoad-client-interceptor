@@ -29,6 +29,9 @@ export type {
     UpdateWorkspaceNameRequest as FsmoadUpdateWorkspaceNameRequest,
     UpdateWorkspaceNameRequestBody as FsmoadUpdateWorkspaceNameRequestBody,
     UpdateWorkspaceNameRequestQuery as FsmoadUpdateWorkspaceNameRequestQuery,
+    UpdateWorkspaceSlugRequest as FsmoadUpdateWorkspaceSlugRequest,
+    UpdateWorkspaceSlugRequestBody as FsmoadUpdateWorkspaceSlugRequestBody,
+    UpdateWorkspaceSlugRequestQuery as FsmoadUpdateWorkspaceSlugRequestQuery,
     WorkspaceResponse as FsmoadWorkspaceResponse,
     WorkspacesResponse as FsmoadWorkspacesResponse,
 } from './models/index.ts';

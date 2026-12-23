@@ -20,6 +20,9 @@ export type {
     UpdateWorkspaceNameRequest,
     UpdateWorkspaceNameRequestBody,
     UpdateWorkspaceNameRequestQuery,
+    UpdateWorkspaceSlugRequest,
+    UpdateWorkspaceSlugRequestBody,
+    UpdateWorkspaceSlugRequestQuery,
     WorkspaceResponse,
     WorkspacesResponse,
 } from './models/index.ts';

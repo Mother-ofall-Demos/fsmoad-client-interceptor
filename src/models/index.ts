@@ -28,6 +28,11 @@ export type {
     UpdateWorkspaceNameRequestQuery,
 } from './workspaces/requests/update-workspace-name.model.ts';
 export type {
+    UpdateWorkspaceSlugRequest,
+    UpdateWorkspaceSlugRequestBody,
+    UpdateWorkspaceSlugRequestQuery,
+} from './workspaces/requests/update-workspace-slug.model.ts';
+export type {
     WorkspaceResponse,
     WorkspacesResponse,
 } from './workspaces/responses/workspaces.model.ts';

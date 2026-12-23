@@ -17,3 +17,8 @@ export type {
     UpdateWorkspaceNameRequestBody as UpdateWorkspaceNameBody,
     UpdateWorkspaceNameRequestQuery as UpdateWorkspaceNameQuery,
 } from './update-workspace-name.model.ts';
+export type {
+    UpdateWorkspaceSlugRequest as UpdateWorkspaceSlug,
+    UpdateWorkspaceSlugRequestBody as UpdateWorkspaceSlugBody,
+    UpdateWorkspaceSlugRequestQuery as UpdateWorkspaceSlugQuery,
+} from './update-workspace-slug.model.ts';
