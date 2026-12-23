@@ -12,6 +12,8 @@ export type {
     DeleteWorkspaceByIdRequest,
     DeleteWorkspaceByIdRequestBody,
     GetWorkspaceByIdRequest,
+    GetWorkspaceSlugExistsRequest,
+    GetWorkspaceSlugExistsRequestQuery,
     HealthComponent,
     HealthResponse,
     HealthStatus,
@@ -24,6 +26,7 @@ export type {
     UpdateWorkspaceSlugRequestBody,
     UpdateWorkspaceSlugRequestQuery,
     WorkspaceResponse,
+    WorkspaceSlugExistsResponse,
     WorkspacesResponse,
 } from './models/index.ts';
 

@@ -2,10 +2,12 @@ import type {
     CreateWorkspaceRequest,
     DeleteWorkspaceByIdRequest,
     GetWorkspaceByIdRequest,
+    GetWorkspaceSlugExistsRequest,
     UpdateWorkspaceByIdRequest,
     UpdateWorkspaceNameRequest,
     UpdateWorkspaceSlugRequest,
     WorkspaceResponse,
+    WorkspaceSlugExistsResponse,
     WorkspacesResponse,
 } from '../../models/index.ts';
 import type { RequestServicePort } from '../../ports/request-service.port.ts';
@@ -17,6 +19,9 @@ type WorkspacesCalls = {
     get: {
         (): Promise<WorkspacesResponse>;
         byId: (params: GetWorkspaceByIdRequest) => Promise<WorkspaceResponse>;
+        slug: {
+            exists: (params: GetWorkspaceSlugExistsRequest) => Promise<WorkspaceSlugExistsResponse>;
+        };
     };
     post: (params: CreateWorkspaceRequest) => Promise<WorkspaceResponse>;
     put: (params: UpdateWorkspaceByIdRequest) => Promise<WorkspaceResponse>;
@@ -45,6 +50,9 @@ export class WorkspacesRequestService
     public get calls(): WorkspacesCalls {
         const get = Object.assign(this._getAllWorkspaces.bind(this), {
             byId: this._getWorkspaceById.bind(this),
+            slug: {
+                exists: this._getWorkspaceSlugExists.bind(this),
+            },
         });
 
         return {
@@ -82,6 +90,21 @@ export class WorkspacesRequestService
         }
 
         return (await response.json()) as WorkspaceResponse;
+    }
+
+    private async _getWorkspaceSlugExists(
+        params: GetWorkspaceSlugExistsRequest,
+    ): Promise<WorkspaceSlugExistsResponse> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.GET, '1', '/slug/exists'),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as WorkspaceSlugExistsResponse;
     }
 
     private async _createWorkspace(params: CreateWorkspaceRequest): Promise<WorkspaceResponse> {

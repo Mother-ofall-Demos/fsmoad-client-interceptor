@@ -1,3 +1,4 @@
+export type { WorkspaceSlugExistsResponse as SlugExists } from './slug-exists.model.ts';
 export type {
     WorkspaceResponse as Workspace,
     WorkspacesResponse as Workspaces,

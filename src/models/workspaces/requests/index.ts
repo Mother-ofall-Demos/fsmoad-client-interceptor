@@ -9,6 +9,10 @@ export type {
 } from './delete-workspace-by-id.model.ts';
 export type { GetWorkspaceByIdRequest as GetWorkspaceById } from './get-workspace-by-id.model.ts';
 export type {
+    GetWorkspaceSlugExistsRequest as GetWorkspaceSlugExists,
+    GetWorkspaceSlugExistsRequestQuery as GetWorkspaceSlugExistsQuery,
+} from './get-workspace-slug-exists.model.ts';
+export type {
     UpdateWorkspaceByIdRequest as UpdateWorkspaceById,
     UpdateWorkspaceByIdRequestBody as UpdateWorkspaceByIdBody,
 } from './update-workspace-by-id.model.ts';

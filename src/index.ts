@@ -21,6 +21,8 @@ export type {
     DeleteWorkspaceByIdRequest as FsmoadDeleteWorkspaceByIdRequest,
     DeleteWorkspaceByIdRequestBody as FsmoadDeleteWorkspaceByIdRequestBody,
     GetWorkspaceByIdRequest as FsmoadGetWorkspaceByIdRequest,
+    GetWorkspaceSlugExistsRequest as FsmoadGetWorkspaceSlugExistsRequest,
+    GetWorkspaceSlugExistsRequestQuery as FsmoadGetWorkspaceSlugExistsRequestQuery,
     HealthComponent as FsmoadHealthComponent,
     HealthResponse as FsmoadHealthResponse,
     HealthStatus as FsmoadHealthStatus,
@@ -33,6 +35,7 @@ export type {
     UpdateWorkspaceSlugRequestBody as FsmoadUpdateWorkspaceSlugRequestBody,
     UpdateWorkspaceSlugRequestQuery as FsmoadUpdateWorkspaceSlugRequestQuery,
     WorkspaceResponse as FsmoadWorkspaceResponse,
+    WorkspaceSlugExistsResponse as FsmoadWorkspaceSlugExistsResponse,
     WorkspacesResponse as FsmoadWorkspacesResponse,
 } from './models/index.ts';
 
