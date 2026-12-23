@@ -19,6 +19,7 @@ export type {
     GetFileByIdRequest,
     GetFileContentRequest,
     GetFileContentByWorkspaceIdRequest,
+    GetFileContentByWorkspaceSlugRequest,
     GetFileContentRequestQuery,
     GetFileContentRequestHeaders,
     GetFilesRequest,

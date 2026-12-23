@@ -34,6 +34,7 @@ export type {
     GetFileByIdRequest as FsmoadGetFileByIdRequest,
     GetFileContentRequest as FsmoadGetFileContentRequest,
     GetFileContentByWorkspaceIdRequest as FsmoadGetFileContentByWorkspaceIdRequest,
+    GetFileContentByWorkspaceSlugRequest as FsmoadGetFileContentByWorkspaceSlugRequest,
     GetFileContentRequestQuery as FsmoadGetFileContentRequestQuery,
     GetFileContentRequestHeaders as FsmoadGetFileContentRequestHeaders,
     GetFilesRequest as FsmoadGetFilesRequest,

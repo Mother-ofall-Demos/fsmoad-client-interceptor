@@ -5,6 +5,7 @@ import type {
     GetFileByIdRequest,
     GetFileContentRequest,
     GetFileContentByWorkspaceIdRequest,
+    GetFileContentByWorkspaceSlugRequest,
     GetFilesRequest,
     HeadFileContentRequest,
     UpdateFileByIdRequest,
@@ -27,6 +28,10 @@ type FilesCalls = {
         byWorkspaceId: {
             /** Returns the unread content response for a file in the specified workspace. */
             content: (params: GetFileContentByWorkspaceIdRequest) => Promise<Response>;
+        };
+        byWorkspaceSlug: {
+            /** Returns the unread content response for a file addressed by its workspace path. */
+            content: (params: GetFileContentByWorkspaceSlugRequest) => Promise<Response>;
         };
     };
     head: {
@@ -63,6 +68,9 @@ export class FilesRequestService
             byId,
             byWorkspaceId: {
                 content: this._getFileContentByWorkspaceId.bind(this),
+            },
+            byWorkspaceSlug: {
+                content: this._getFileContentByWorkspaceSlug.bind(this),
             },
         });
 
@@ -123,6 +131,25 @@ export class FilesRequestService
     ): Promise<Response> {
         const response = await this._requestsInterceptorService.request(
             this._buildUrl(HTTP_METHODS.GET, '1', '/:workspaceId/:fileId'),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return response;
+    }
+
+    private async _getFileContentByWorkspaceSlug(
+        params: GetFileContentByWorkspaceSlugRequest,
+    ): Promise<Response> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(
+                HTTP_METHODS.GET,
+                '1',
+                '/:workspaceSlug/:namespace/:fileName.:extension',
+            ),
             params,
         );
 
