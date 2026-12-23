@@ -1,6 +1,11 @@
 export type { DeleteFileByIdRequest as DeleteFileById } from './delete-file-by-id.model.ts';
 export type { GetFileByIdRequest as GetFileById } from './get-file-by-id.model.ts';
 export type {
+    GetFileContentRequest as GetFileContent,
+    GetFileContentRequestQuery as GetFileContentQuery,
+    GetFileContentRequestHeaders as GetFileContentHeaders,
+} from './get-file-content.model.ts';
+export type {
     GetFilesRequest as GetFiles,
     GetFilesRequestQuery as GetFilesQuery,
 } from './get-files.model.ts';

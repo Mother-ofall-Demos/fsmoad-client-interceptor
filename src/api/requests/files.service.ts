@@ -3,6 +3,7 @@ import type {
     FileResponse,
     FilesResponse,
     GetFileByIdRequest,
+    GetFileContentRequest,
     GetFilesRequest,
     UpdateFileByIdRequest,
     UploadFileMultipartRequestBody,
@@ -16,7 +17,11 @@ import { BaseRequestService } from './base.service.ts';
 type FilesCalls = {
     get: {
         (params?: GetFilesRequest): Promise<FilesResponse>;
-        byId: (params: GetFileByIdRequest) => Promise<FileResponse>;
+        byId: {
+            (params: GetFileByIdRequest): Promise<FileResponse>;
+            /** Returns the unread content response, including download headers. */
+            content: (params: GetFileContentRequest) => Promise<Response>;
+        };
     };
     post: (params: UploadFileRequest) => Promise<FileResponse>;
     patch: (params: UpdateFileByIdRequest) => Promise<FileResponse>;
@@ -39,8 +44,11 @@ export class FilesRequestService
     }
 
     public get calls(): FilesCalls {
+        const byId = Object.assign(this._getFileById.bind(this), {
+            content: this._getFileContent.bind(this),
+        });
         const get = Object.assign(this._getAllFiles.bind(this), {
-            byId: this._getFileById.bind(this),
+            byId,
         });
 
         return {
@@ -75,6 +83,19 @@ export class FilesRequestService
         }
 
         return (await response.json()) as FileResponse;
+    }
+
+    private async _getFileContent(params: GetFileContentRequest): Promise<Response> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.GET, '1', '/:fileId/content'),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return response;
     }
 
     private async _uploadFile(params: UploadFileRequest): Promise<FileResponse> {

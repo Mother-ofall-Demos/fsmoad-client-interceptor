@@ -8,8 +8,14 @@ export * as Fsmoad from './fsmoad.ts';
  * Export directly the FSMOAD API client.
  */
 export { FsmoadApiClient } from './api/client.service.ts';
-export type { ApiClientConfig as FsmoadApiClientConfig } from './types/index.ts';
-export { FILE_STATUSES as FSMOAD_FILE_STATUSES } from './types/index.ts';
+export type {
+    ApiClientConfig as FsmoadApiClientConfig,
+    FileContentDisposition as FsmoadFileContentDisposition,
+} from './types/index.ts';
+export {
+    FILE_CONTENT_DISPOSITIONS as FSMOAD_FILE_CONTENT_DISPOSITIONS,
+    FILE_STATUSES as FSMOAD_FILE_STATUSES,
+} from './types/index.ts';
 export type {
     ApiErrorResponse as FsmoadApiErrorResponse,
     ApplicationQuotaStorageResponse as FsmoadApplicationQuotaStorageResponse,
@@ -26,6 +32,9 @@ export type {
     FileStatus as FsmoadFileStatus,
     FilesResponse as FsmoadFilesResponse,
     GetFileByIdRequest as FsmoadGetFileByIdRequest,
+    GetFileContentRequest as FsmoadGetFileContentRequest,
+    GetFileContentRequestQuery as FsmoadGetFileContentRequestQuery,
+    GetFileContentRequestHeaders as FsmoadGetFileContentRequestHeaders,
     GetFilesRequest as FsmoadGetFilesRequest,
     GetFilesRequestQuery as FsmoadGetFilesRequestQuery,
     GetWorkspaceByIdRequest as FsmoadGetWorkspaceByIdRequest,

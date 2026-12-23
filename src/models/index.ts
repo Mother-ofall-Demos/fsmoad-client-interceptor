@@ -8,6 +8,11 @@ export type { ApplicationQuotaStorageResponse } from './applications/responses/q
 export type { FileStatus } from '../types/files/index.ts';
 export type { DeleteFileByIdRequest } from './files/requests/delete-file-by-id.model.ts';
 export type { GetFileByIdRequest } from './files/requests/get-file-by-id.model.ts';
+export type {
+    GetFileContentRequest,
+    GetFileContentRequestQuery,
+    GetFileContentRequestHeaders,
+} from './files/requests/get-file-content.model.ts';
 export type { GetFilesRequest, GetFilesRequestQuery } from './files/requests/get-files.model.ts';
 export type {
     UpdateFileByIdRequest,

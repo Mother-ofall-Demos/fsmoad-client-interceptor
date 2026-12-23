@@ -1,6 +1,6 @@
 export { FsmoadApiClient as ApiClient } from './api/client.service.ts';
-export type { ApiClientConfig } from './types/index.ts';
-export { FILE_STATUSES } from './types/index.ts';
+export type { ApiClientConfig, FileContentDisposition } from './types/index.ts';
+export { FILE_CONTENT_DISPOSITIONS, FILE_STATUSES } from './types/index.ts';
 export type {
     ApiErrorResponse,
     ApplicationQuotaStorageResponse,
@@ -17,6 +17,9 @@ export type {
     FileStatus,
     FilesResponse,
     GetFileByIdRequest,
+    GetFileContentRequest,
+    GetFileContentRequestQuery,
+    GetFileContentRequestHeaders,
     GetFilesRequest,
     GetFilesRequestQuery,
     GetWorkspaceByIdRequest,
