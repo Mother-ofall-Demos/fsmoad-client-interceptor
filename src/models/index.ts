@@ -9,6 +9,11 @@ export type {
     HealthStatus,
 } from './health/responses/health.model.ts';
 export type {
+    CreateWorkspaceRequest,
+    CreateWorkspaceRequestBody,
+    CreateWorkspaceRequestQuery,
+} from './workspaces/requests/create-workspace.model.ts';
+export type {
     WorkspaceResponse,
     WorkspacesResponse,
 } from './workspaces/responses/workspaces.model.ts';
