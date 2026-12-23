@@ -1,5 +1,6 @@
 export { FsmoadApiClient as ApiClient } from './api/client.service.ts';
 export type { ApiClientConfig } from './types/index.ts';
+export { FILE_STATUSES } from './types/index.ts';
 export type {
     ApiErrorResponse,
     ApplicationQuotaStorageResponse,
@@ -11,6 +12,11 @@ export type {
     CreateWorkspaceRequestQuery,
     DeleteWorkspaceByIdRequest,
     DeleteWorkspaceByIdRequestBody,
+    FileResponse,
+    FileStatus,
+    FilesResponse,
+    GetFilesRequest,
+    GetFilesRequestQuery,
     GetWorkspaceByIdRequest,
     GetWorkspaceNameExistsRequest,
     GetWorkspaceNameExistsRequestQuery,
@@ -19,6 +25,8 @@ export type {
     HealthComponent,
     HealthResponse,
     HealthStatus,
+    JsonValue,
+    PaginationMetadata,
     UpdateWorkspaceByIdRequest,
     UpdateWorkspaceByIdRequestBody,
     UpdateWorkspaceNameRequest,

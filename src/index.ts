@@ -9,6 +9,7 @@ export * as Fsmoad from './fsmoad.ts';
  */
 export { FsmoadApiClient } from './api/client.service.ts';
 export type { ApiClientConfig as FsmoadApiClientConfig } from './types/index.ts';
+export { FILE_STATUSES as FSMOAD_FILE_STATUSES } from './types/index.ts';
 export type {
     ApiErrorResponse as FsmoadApiErrorResponse,
     ApplicationQuotaStorageResponse as FsmoadApplicationQuotaStorageResponse,
@@ -20,6 +21,11 @@ export type {
     CreateWorkspaceRequestQuery as FsmoadCreateWorkspaceRequestQuery,
     DeleteWorkspaceByIdRequest as FsmoadDeleteWorkspaceByIdRequest,
     DeleteWorkspaceByIdRequestBody as FsmoadDeleteWorkspaceByIdRequestBody,
+    FileResponse as FsmoadFileResponse,
+    FileStatus as FsmoadFileStatus,
+    FilesResponse as FsmoadFilesResponse,
+    GetFilesRequest as FsmoadGetFilesRequest,
+    GetFilesRequestQuery as FsmoadGetFilesRequestQuery,
     GetWorkspaceByIdRequest as FsmoadGetWorkspaceByIdRequest,
     GetWorkspaceNameExistsRequest as FsmoadGetWorkspaceNameExistsRequest,
     GetWorkspaceNameExistsRequestQuery as FsmoadGetWorkspaceNameExistsRequestQuery,
@@ -28,6 +34,8 @@ export type {
     HealthComponent as FsmoadHealthComponent,
     HealthResponse as FsmoadHealthResponse,
     HealthStatus as FsmoadHealthStatus,
+    JsonValue as FsmoadJsonValue,
+    PaginationMetadata as FsmoadPaginationMetadata,
     UpdateWorkspaceByIdRequest as FsmoadUpdateWorkspaceByIdRequest,
     UpdateWorkspaceByIdRequestBody as FsmoadUpdateWorkspaceByIdRequestBody,
     UpdateWorkspaceNameRequest as FsmoadUpdateWorkspaceNameRequest,

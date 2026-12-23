@@ -1,8 +1,13 @@
 export type { ApiErrorResponse } from './api-error-response.model.ts';
+export type { JsonValue } from './json-value.model.ts';
+export type { PaginationMetadata } from './pagination-metadata.model.ts';
 export type { ApplicationStorageResponse } from './applications/responses/storage.model.ts';
 export type { ApplicationUsedStorageResponse } from './applications/responses/used-storage.model.ts';
 export type { ApplicationReservedStorageResponse } from './applications/responses/reserved-storage.model.ts';
 export type { ApplicationQuotaStorageResponse } from './applications/responses/quota-storage.model.ts';
+export type { FileStatus } from '../types/files/index.ts';
+export type { GetFilesRequest, GetFilesRequestQuery } from './files/requests/get-files.model.ts';
+export type { FileResponse, FilesResponse } from './files/responses/files.model.ts';
 export type {
     HealthComponent,
     HealthResponse,
@@ -48,5 +53,6 @@ export type {
 } from './workspaces/responses/workspaces.model.ts';
 
 export * as applications from './applications/index.ts';
+export * as files from './files/index.ts';
 export * as health from './health/index.ts';
 export * as workspaces from './workspaces/index.ts';
