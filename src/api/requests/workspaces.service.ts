@@ -1,5 +1,6 @@
 import type {
     CreateWorkspaceRequest,
+    DeleteWorkspaceByIdRequest,
     GetWorkspaceByIdRequest,
     UpdateWorkspaceByIdRequest,
     WorkspaceResponse,
@@ -17,6 +18,7 @@ type WorkspacesCalls = {
     };
     post: (params: CreateWorkspaceRequest) => Promise<WorkspaceResponse>;
     put: (params: UpdateWorkspaceByIdRequest) => Promise<WorkspaceResponse>;
+    delete: (params: DeleteWorkspaceByIdRequest) => Promise<void>;
 };
 
 export class WorkspacesRequestService
@@ -43,6 +45,7 @@ export class WorkspacesRequestService
             get,
             post: this._createWorkspace.bind(this),
             put: this._updateWorkspaceById.bind(this),
+            delete: this._deleteWorkspaceById.bind(this),
         };
     }
 
@@ -97,5 +100,16 @@ export class WorkspacesRequestService
         }
 
         return (await response.json()) as WorkspaceResponse;
+    }
+
+    private async _deleteWorkspaceById(params: DeleteWorkspaceByIdRequest): Promise<void> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.DELETE, '1', '/:workspaceId'),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
     }
 }

@@ -9,6 +9,8 @@ export type {
     CreateWorkspaceRequest,
     CreateWorkspaceRequestBody,
     CreateWorkspaceRequestQuery,
+    DeleteWorkspaceByIdRequest,
+    DeleteWorkspaceByIdRequestBody,
     GetWorkspaceByIdRequest,
     HealthComponent,
     HealthResponse,

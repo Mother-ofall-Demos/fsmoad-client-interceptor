@@ -13,6 +13,10 @@ export type {
     CreateWorkspaceRequestBody,
     CreateWorkspaceRequestQuery,
 } from './workspaces/requests/create-workspace.model.ts';
+export type {
+    DeleteWorkspaceByIdRequest,
+    DeleteWorkspaceByIdRequestBody,
+} from './workspaces/requests/delete-workspace-by-id.model.ts';
 export type { GetWorkspaceByIdRequest } from './workspaces/requests/get-workspace-by-id.model.ts';
 export type {
     UpdateWorkspaceByIdRequest,
