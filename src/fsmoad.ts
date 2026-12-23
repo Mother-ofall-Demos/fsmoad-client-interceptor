@@ -9,6 +9,8 @@ export type {
     HealthComponent,
     HealthResponse,
     HealthStatus,
+    WorkspaceResponse,
+    WorkspacesResponse,
 } from './models/index.ts';
 
 export * as models from './models/index.ts';

@@ -18,6 +18,8 @@ export type {
     HealthComponent as FsmoadHealthComponent,
     HealthResponse as FsmoadHealthResponse,
     HealthStatus as FsmoadHealthStatus,
+    WorkspaceResponse as FsmoadWorkspaceResponse,
+    WorkspacesResponse as FsmoadWorkspacesResponse,
 } from './models/index.ts';
 
 /**

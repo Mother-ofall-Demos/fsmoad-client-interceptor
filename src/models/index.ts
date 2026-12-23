@@ -8,6 +8,11 @@ export type {
     HealthResponse,
     HealthStatus,
 } from './health/responses/health.model.ts';
+export type {
+    WorkspaceResponse,
+    WorkspacesResponse,
+} from './workspaces/responses/workspaces.model.ts';
 
 export * as applications from './applications/index.ts';
 export * as health from './health/index.ts';
+export * as workspaces from './workspaces/index.ts';
