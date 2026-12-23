@@ -15,6 +15,7 @@ export type {
     FileResponse,
     FileStatus,
     FilesResponse,
+    GetFileByIdRequest,
     GetFilesRequest,
     GetFilesRequestQuery,
     GetWorkspaceByIdRequest,

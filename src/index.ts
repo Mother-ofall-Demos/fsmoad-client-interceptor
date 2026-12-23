@@ -24,6 +24,7 @@ export type {
     FileResponse as FsmoadFileResponse,
     FileStatus as FsmoadFileStatus,
     FilesResponse as FsmoadFilesResponse,
+    GetFileByIdRequest as FsmoadGetFileByIdRequest,
     GetFilesRequest as FsmoadGetFilesRequest,
     GetFilesRequestQuery as FsmoadGetFilesRequestQuery,
     GetWorkspaceByIdRequest as FsmoadGetWorkspaceByIdRequest,

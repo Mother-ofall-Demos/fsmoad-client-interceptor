@@ -1,6 +1,7 @@
 import type {
     FileResponse,
     FilesResponse,
+    GetFileByIdRequest,
     GetFilesRequest,
     UploadFileMultipartRequestBody,
     UploadFileRequest,
@@ -11,7 +12,10 @@ import type { RequestInterceptorService } from '../request-interceptor.service.t
 import { BaseRequestService } from './base.service.ts';
 
 type FilesCalls = {
-    get: (params?: GetFilesRequest) => Promise<FilesResponse>;
+    get: {
+        (params?: GetFilesRequest): Promise<FilesResponse>;
+        byId: (params: GetFileByIdRequest) => Promise<FileResponse>;
+    };
     post: (params: UploadFileRequest) => Promise<FileResponse>;
 };
 
@@ -31,8 +35,12 @@ export class FilesRequestService
     }
 
     public get calls(): FilesCalls {
+        const get = Object.assign(this._getAllFiles.bind(this), {
+            byId: this._getFileById.bind(this),
+        });
+
         return {
-            get: this._getAllFiles.bind(this),
+            get,
             post: this._uploadFile.bind(this),
         };
     }
@@ -48,6 +56,19 @@ export class FilesRequestService
         }
 
         return (await response.json()) as FilesResponse;
+    }
+
+    private async _getFileById(params: GetFileByIdRequest): Promise<FileResponse> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.GET, '1', '/:fileId'),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as FileResponse;
     }
 
     private async _uploadFile(params: UploadFileRequest): Promise<FileResponse> {
