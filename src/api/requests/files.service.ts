@@ -30,7 +30,7 @@ type FilesCalls = {
             content: (params: GetFileContentByWorkspaceIdRequest) => Promise<Response>;
         };
         byWorkspaceSlug: {
-            /** Returns the unread content response for a file addressed by its workspace path. */
+            /** Returns unread file content; omitting namespace searches across workspace namespaces. */
             content: (params: GetFileContentByWorkspaceSlugRequest) => Promise<Response>;
         };
     };
@@ -144,12 +144,12 @@ export class FilesRequestService
     private async _getFileContentByWorkspaceSlug(
         params: GetFileContentByWorkspaceSlugRequest,
     ): Promise<Response> {
+        const path =
+            params?.path?.namespace === undefined
+                ? '/:workspaceSlug/:fileName.:extension'
+                : '/:workspaceSlug/:namespace/:fileName.:extension';
         const response = await this._requestsInterceptorService.request(
-            this._buildUrl(
-                HTTP_METHODS.GET,
-                '1',
-                '/:workspaceSlug/:namespace/:fileName.:extension',
-            ),
+            this._buildUrl(HTTP_METHODS.GET, '1', path),
             params,
         );
 

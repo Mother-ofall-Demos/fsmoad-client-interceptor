@@ -6,7 +6,8 @@ import type {
 export type GetFileContentByWorkspaceSlugRequest = {
     path: {
         workspaceSlug: string;
-        namespace: string;
+        /** Omit to search across namespaces. Multiple matches return a conflict. */
+        namespace?: string;
         fileName: string;
         extension: string;
     };
