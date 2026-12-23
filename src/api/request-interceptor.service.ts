@@ -90,15 +90,29 @@ export class RequestInterceptorService {
             }
         }
 
-        const body =
+        let body: BodyInit | undefined;
+        if (
             method !== HTTP_METHODS.GET &&
             method !== HTTP_METHODS.HEAD &&
             params?.body !== undefined
-                ? JSON.stringify(params.body)
-                : undefined;
-
-        if (body !== undefined && !headers.has('Content-Type')) {
-            headers.set('Content-Type', 'application/json');
+        ) {
+            if (params.body instanceof FormData) {
+                body = params.body;
+            } else if (
+                params.body instanceof Blob ||
+                params.body instanceof ArrayBuffer ||
+                ArrayBuffer.isView(params.body)
+            ) {
+                body = params.body;
+                if (!headers.has('Content-Type')) {
+                    headers.set('Content-Type', 'application/octet-stream');
+                }
+            } else {
+                body = JSON.stringify(params.body);
+                if (!headers.has('Content-Type')) {
+                    headers.set('Content-Type', 'application/json');
+                }
+            }
         }
 
         return fetch(this._buildUrl(url, params), {
