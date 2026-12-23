@@ -4,6 +4,7 @@ import type {
     FilesResponse,
     GetFileByIdRequest,
     GetFileContentRequest,
+    GetFileContentByWorkspaceIdRequest,
     GetFilesRequest,
     HeadFileContentRequest,
     UpdateFileByIdRequest,
@@ -22,6 +23,10 @@ type FilesCalls = {
             (params: GetFileByIdRequest): Promise<FileResponse>;
             /** Returns the unread content response, including download headers. */
             content: (params: GetFileContentRequest) => Promise<Response>;
+        };
+        byWorkspaceId: {
+            /** Returns the unread content response for a file in the specified workspace. */
+            content: (params: GetFileContentByWorkspaceIdRequest) => Promise<Response>;
         };
     };
     head: {
@@ -56,6 +61,9 @@ export class FilesRequestService
         });
         const get = Object.assign(this._getAllFiles.bind(this), {
             byId,
+            byWorkspaceId: {
+                content: this._getFileContentByWorkspaceId.bind(this),
+            },
         });
 
         return {
@@ -100,6 +108,21 @@ export class FilesRequestService
     private async _getFileContent(params: GetFileContentRequest): Promise<Response> {
         const response = await this._requestsInterceptorService.request(
             this._buildUrl(HTTP_METHODS.GET, '1', '/:fileId/content'),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return response;
+    }
+
+    private async _getFileContentByWorkspaceId(
+        params: GetFileContentByWorkspaceIdRequest,
+    ): Promise<Response> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.GET, '1', '/:workspaceId/:fileId'),
             params,
         );
 

@@ -33,6 +33,7 @@ export type {
     FilesResponse as FsmoadFilesResponse,
     GetFileByIdRequest as FsmoadGetFileByIdRequest,
     GetFileContentRequest as FsmoadGetFileContentRequest,
+    GetFileContentByWorkspaceIdRequest as FsmoadGetFileContentByWorkspaceIdRequest,
     GetFileContentRequestQuery as FsmoadGetFileContentRequestQuery,
     GetFileContentRequestHeaders as FsmoadGetFileContentRequestHeaders,
     GetFilesRequest as FsmoadGetFilesRequest,
