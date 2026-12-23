@@ -1,5 +1,6 @@
 import type {
     CreateWorkspaceRequest,
+    GetWorkspaceByIdRequest,
     WorkspaceResponse,
     WorkspacesResponse,
 } from '../../models/index.ts';
@@ -9,7 +10,10 @@ import type { RequestInterceptorService } from '../request-interceptor.service.t
 import { BaseRequestService } from './base.service.ts';
 
 type WorkspacesCalls = {
-    get: () => Promise<WorkspacesResponse>;
+    get: {
+        (): Promise<WorkspacesResponse>;
+        byId: (params: GetWorkspaceByIdRequest) => Promise<WorkspaceResponse>;
+    };
     post: (params: CreateWorkspaceRequest) => Promise<WorkspaceResponse>;
 };
 
@@ -29,8 +33,12 @@ export class WorkspacesRequestService
     }
 
     public get calls(): WorkspacesCalls {
+        const get = Object.assign(this._getAllWorkspaces.bind(this), {
+            byId: this._getWorkspaceById.bind(this),
+        });
+
         return {
-            get: this._getAllWorkspaces.bind(this),
+            get,
             post: this._createWorkspace.bind(this),
         };
     }
@@ -45,6 +53,19 @@ export class WorkspacesRequestService
         }
 
         return (await response.json()) as WorkspacesResponse;
+    }
+
+    private async _getWorkspaceById(params: GetWorkspaceByIdRequest): Promise<WorkspaceResponse> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.GET, '1', '/:workspaceId'),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as WorkspaceResponse;
     }
 
     private async _createWorkspace(params: CreateWorkspaceRequest): Promise<WorkspaceResponse> {

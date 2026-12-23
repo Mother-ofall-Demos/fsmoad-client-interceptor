@@ -18,6 +18,7 @@ export type {
     CreateWorkspaceRequest as FsmoadCreateWorkspaceRequest,
     CreateWorkspaceRequestBody as FsmoadCreateWorkspaceRequestBody,
     CreateWorkspaceRequestQuery as FsmoadCreateWorkspaceRequestQuery,
+    GetWorkspaceByIdRequest as FsmoadGetWorkspaceByIdRequest,
     HealthComponent as FsmoadHealthComponent,
     HealthResponse as FsmoadHealthResponse,
     HealthStatus as FsmoadHealthStatus,
