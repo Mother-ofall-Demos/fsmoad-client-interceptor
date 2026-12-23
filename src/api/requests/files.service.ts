@@ -3,6 +3,7 @@ import type {
     FilesResponse,
     GetFileByIdRequest,
     GetFilesRequest,
+    UpdateFileByIdRequest,
     UploadFileMultipartRequestBody,
     UploadFileRequest,
 } from '../../models/index.ts';
@@ -17,6 +18,7 @@ type FilesCalls = {
         byId: (params: GetFileByIdRequest) => Promise<FileResponse>;
     };
     post: (params: UploadFileRequest) => Promise<FileResponse>;
+    patch: (params: UpdateFileByIdRequest) => Promise<FileResponse>;
 };
 
 export class FilesRequestService
@@ -42,6 +44,7 @@ export class FilesRequestService
         return {
             get,
             post: this._uploadFile.bind(this),
+            patch: this._updateFileById.bind(this),
         };
     }
 
@@ -93,6 +96,19 @@ export class FilesRequestService
         const response = await this._requestsInterceptorService.request(
             this._buildUrl(HTTP_METHODS.POST, '1', ''),
             { ...params, body },
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as FileResponse;
+    }
+
+    private async _updateFileById(params: UpdateFileByIdRequest): Promise<FileResponse> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.PATCH, '1', '/:fileId'),
+            params,
         );
 
         if (!response.ok) {

@@ -9,6 +9,11 @@ export type { FileStatus } from '../types/files/index.ts';
 export type { GetFileByIdRequest } from './files/requests/get-file-by-id.model.ts';
 export type { GetFilesRequest, GetFilesRequestQuery } from './files/requests/get-files.model.ts';
 export type {
+    UpdateFileByIdRequest,
+    UpdateFileByIdRequestBody,
+    UpdateFileByIdRequestQuery,
+} from './files/requests/update-file-by-id.model.ts';
+export type {
     UploadFileRequest,
     UploadFileMultipartRequestBody,
     UploadFileBinaryRequestBody,

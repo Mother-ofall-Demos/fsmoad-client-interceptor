@@ -4,6 +4,11 @@ export type {
     GetFilesRequestQuery as GetFilesQuery,
 } from './get-files.model.ts';
 export type {
+    UpdateFileByIdRequest as UpdateFileById,
+    UpdateFileByIdRequestBody as UpdateFileByIdBody,
+    UpdateFileByIdRequestQuery as UpdateFileByIdQuery,
+} from './update-file-by-id.model.ts';
+export type {
     UploadFileRequest as UploadFile,
     UploadFileMultipartRequestBody as UploadFileMultipartBody,
     UploadFileBinaryRequestBody as UploadFileBinaryBody,
