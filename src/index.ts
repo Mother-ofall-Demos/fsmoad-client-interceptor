@@ -19,6 +19,7 @@ export type {
     CreateWorkspaceRequest as FsmoadCreateWorkspaceRequest,
     CreateWorkspaceRequestBody as FsmoadCreateWorkspaceRequestBody,
     CreateWorkspaceRequestQuery as FsmoadCreateWorkspaceRequestQuery,
+    DeleteFileByIdRequest as FsmoadDeleteFileByIdRequest,
     DeleteWorkspaceByIdRequest as FsmoadDeleteWorkspaceByIdRequest,
     DeleteWorkspaceByIdRequestBody as FsmoadDeleteWorkspaceByIdRequestBody,
     FileResponse as FsmoadFileResponse,

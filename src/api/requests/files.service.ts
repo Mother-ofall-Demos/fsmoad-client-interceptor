@@ -1,4 +1,5 @@
 import type {
+    DeleteFileByIdRequest,
     FileResponse,
     FilesResponse,
     GetFileByIdRequest,
@@ -19,6 +20,7 @@ type FilesCalls = {
     };
     post: (params: UploadFileRequest) => Promise<FileResponse>;
     patch: (params: UpdateFileByIdRequest) => Promise<FileResponse>;
+    delete: (params: DeleteFileByIdRequest) => Promise<void>;
 };
 
 export class FilesRequestService
@@ -45,6 +47,7 @@ export class FilesRequestService
             get,
             post: this._uploadFile.bind(this),
             patch: this._updateFileById.bind(this),
+            delete: this._deleteFileById.bind(this),
         };
     }
 
@@ -116,6 +119,17 @@ export class FilesRequestService
         }
 
         return (await response.json()) as FileResponse;
+    }
+
+    private async _deleteFileById(params: DeleteFileByIdRequest): Promise<void> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.DELETE, '1', '/:fileId'),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
     }
 
     private async _toUploadBlob(file: UploadFileMultipartRequestBody['file']): Promise<Blob> {

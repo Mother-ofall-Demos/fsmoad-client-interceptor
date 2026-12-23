@@ -10,6 +10,7 @@ export type {
     CreateWorkspaceRequest,
     CreateWorkspaceRequestBody,
     CreateWorkspaceRequestQuery,
+    DeleteFileByIdRequest,
     DeleteWorkspaceByIdRequest,
     DeleteWorkspaceByIdRequestBody,
     FileResponse,
