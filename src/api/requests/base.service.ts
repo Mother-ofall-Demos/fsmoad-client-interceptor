@@ -15,7 +15,21 @@ export class BaseRequestService {
         return `${method} ${versionPrefix}${this._routesPrefix}${path}`;
     }
 
-    protected async _buildApiError(response: Response): Promise<ApiResponseError> {
+    protected async _buildApiError(
+        response: Response,
+        { readBody = true }: { readBody?: boolean } = {},
+    ): Promise<ApiResponseError> {
+        if (!readBody) {
+            return new ApiResponseError({
+                statusCode: response.status,
+                error: response.statusText || 'HTTP Error',
+                message: `Request failed with status ${response.status}${
+                    response.statusText ? ` (${response.statusText})` : ''
+                }.`,
+                requestId: response.headers.get('x-request-id') ?? '',
+            });
+        }
+
         const apiError = (await response.json()) as ApiErrorResponse;
         return new ApiResponseError(apiError);
     }
