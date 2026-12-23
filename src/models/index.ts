@@ -19,6 +19,10 @@ export type {
 } from './workspaces/requests/delete-workspace-by-id.model.ts';
 export type { GetWorkspaceByIdRequest } from './workspaces/requests/get-workspace-by-id.model.ts';
 export type {
+    GetWorkspaceNameExistsRequest,
+    GetWorkspaceNameExistsRequestQuery,
+} from './workspaces/requests/get-workspace-name-exists.model.ts';
+export type {
     GetWorkspaceSlugExistsRequest,
     GetWorkspaceSlugExistsRequestQuery,
 } from './workspaces/requests/get-workspace-slug-exists.model.ts';
@@ -36,6 +40,7 @@ export type {
     UpdateWorkspaceSlugRequestBody,
     UpdateWorkspaceSlugRequestQuery,
 } from './workspaces/requests/update-workspace-slug.model.ts';
+export type { WorkspaceNameExistsResponse } from './workspaces/responses/name-exists.model.ts';
 export type { WorkspaceSlugExistsResponse } from './workspaces/responses/slug-exists.model.ts';
 export type {
     WorkspaceResponse,

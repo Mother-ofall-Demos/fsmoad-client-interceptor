@@ -2,10 +2,12 @@ import type {
     CreateWorkspaceRequest,
     DeleteWorkspaceByIdRequest,
     GetWorkspaceByIdRequest,
+    GetWorkspaceNameExistsRequest,
     GetWorkspaceSlugExistsRequest,
     UpdateWorkspaceByIdRequest,
     UpdateWorkspaceNameRequest,
     UpdateWorkspaceSlugRequest,
+    WorkspaceNameExistsResponse,
     WorkspaceResponse,
     WorkspaceSlugExistsResponse,
     WorkspacesResponse,
@@ -19,6 +21,9 @@ type WorkspacesCalls = {
     get: {
         (): Promise<WorkspacesResponse>;
         byId: (params: GetWorkspaceByIdRequest) => Promise<WorkspaceResponse>;
+        name: {
+            exists: (params: GetWorkspaceNameExistsRequest) => Promise<WorkspaceNameExistsResponse>;
+        };
         slug: {
             exists: (params: GetWorkspaceSlugExistsRequest) => Promise<WorkspaceSlugExistsResponse>;
         };
@@ -48,8 +53,15 @@ export class WorkspacesRequestService
     }
 
     public get calls(): WorkspacesCalls {
-        const get = Object.assign(this._getAllWorkspaces.bind(this), {
+        const getAllWorkspaces = this._getAllWorkspaces.bind(this);
+        // Function names are read-only by default; allow the name routes to use this property.
+        Object.defineProperty(getAllWorkspaces, 'name', { writable: true, enumerable: true });
+
+        const get = Object.assign(getAllWorkspaces, {
             byId: this._getWorkspaceById.bind(this),
+            name: {
+                exists: this._getWorkspaceNameExists.bind(this),
+            },
             slug: {
                 exists: this._getWorkspaceSlugExists.bind(this),
             },
@@ -90,6 +102,21 @@ export class WorkspacesRequestService
         }
 
         return (await response.json()) as WorkspaceResponse;
+    }
+
+    private async _getWorkspaceNameExists(
+        params: GetWorkspaceNameExistsRequest,
+    ): Promise<WorkspaceNameExistsResponse> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.GET, '1', '/name/exists'),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as WorkspaceNameExistsResponse;
     }
 
     private async _getWorkspaceSlugExists(
