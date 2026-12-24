@@ -3,7 +3,9 @@ import type {
     GetUploadByIdRequest,
     GetUploadsRequest,
     HeadUploadByIdRequest,
+    UploadChunkResponse,
     UploadResponse,
+    UploadSessionPartRequest,
     UploadsResponse,
 } from '../../models/index.ts';
 import type { RequestServicePort } from '../../ports/request-service.port.ts';
@@ -21,6 +23,8 @@ type UploadsCalls = {
         byId: (params: HeadUploadByIdRequest) => Promise<Response>;
     };
     post: (params: CreateUploadSessionRequest) => Promise<UploadResponse>;
+    /** Uploads one complete part of at most 5 MiB at the required byte offset. */
+    patch: (params: UploadSessionPartRequest) => Promise<UploadChunkResponse>;
 };
 
 export class UploadsRequestService
@@ -49,6 +53,7 @@ export class UploadsRequestService
                 byId: this._headUploadById.bind(this),
             },
             post: this._createUploadSession.bind(this),
+            patch: this._uploadSessionPart.bind(this),
         };
     }
 
@@ -104,5 +109,27 @@ export class UploadsRequestService
         }
 
         return (await response.json()) as UploadResponse;
+    }
+
+    private async _uploadSessionPart(
+        params: UploadSessionPartRequest,
+    ): Promise<UploadChunkResponse> {
+        const body =
+            params.body instanceof Blob ||
+            params.body instanceof ArrayBuffer ||
+            ArrayBuffer.isView(params.body)
+                ? params.body
+                : new Blob([await params.body.arrayBuffer()]);
+
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.PATCH, '1', '/:uploadId'),
+            { ...params, body },
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as UploadChunkResponse;
     }
 }
