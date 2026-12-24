@@ -2,6 +2,7 @@ import type {
     CreateUploadSessionRequest,
     DeleteUploadByIdRequest,
     GetUploadByIdRequest,
+    GetUploadPartRequest,
     GetUploadsRequest,
     HeadUploadByIdRequest,
     UploadChunkResponse,
@@ -17,7 +18,11 @@ import { BaseRequestService } from './base.service.ts';
 type UploadsCalls = {
     get: {
         (params?: GetUploadsRequest): Promise<UploadsResponse>;
-        byId: (params: GetUploadByIdRequest) => Promise<UploadResponse>;
+        byId: {
+            (params: GetUploadByIdRequest): Promise<UploadResponse>;
+            /** Returns the unread bytes of a completed part, including download headers. */
+            part: (params: GetUploadPartRequest) => Promise<Response>;
+        };
     };
     head: {
         /** Returns the Upload-Offset and Upload-Length headers without a response body. */
@@ -46,8 +51,11 @@ export class UploadsRequestService
     }
 
     public get calls(): UploadsCalls {
+        const byId = Object.assign(this._getUploadById.bind(this), {
+            part: this._getUploadPart.bind(this),
+        });
         const get = Object.assign(this._getAllUploads.bind(this), {
-            byId: this._getUploadById.bind(this),
+            byId,
         });
 
         return {
@@ -85,6 +93,19 @@ export class UploadsRequestService
         }
 
         return (await response.json()) as UploadResponse;
+    }
+
+    private async _getUploadPart(params: GetUploadPartRequest): Promise<Response> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.GET, '1', '/:uploadId/parts/:partIdentifier'),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return response;
     }
 
     private async _headUploadById(params: HeadUploadByIdRequest): Promise<Response> {

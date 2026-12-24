@@ -5,6 +5,7 @@ export type {
 } from './create-upload-session.model.ts';
 export type { DeleteUploadByIdRequest as DeleteUploadById } from './delete-upload-by-id.model.ts';
 export type { GetUploadByIdRequest as GetUploadById } from './get-upload-by-id.model.ts';
+export type { GetUploadPartRequest as GetUploadPart } from './get-upload-part.model.ts';
 export type {
     GetUploadsRequest as GetUploads,
     GetUploadsRequestQuery as GetUploadsQuery,

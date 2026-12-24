@@ -39,6 +39,7 @@ export type {
     GetFilesRequest,
     GetFilesRequestQuery,
     GetUploadByIdRequest,
+    GetUploadPartRequest,
     GetUploadsRequest,
     GetUploadsRequestQuery,
     GetWorkspaceByIdRequest,

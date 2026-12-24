@@ -48,6 +48,7 @@ export type {
     GetFilesRequest as FsmoadGetFilesRequest,
     GetFilesRequestQuery as FsmoadGetFilesRequestQuery,
     GetUploadByIdRequest as FsmoadGetUploadByIdRequest,
+    GetUploadPartRequest as FsmoadGetUploadPartRequest,
     GetUploadsRequest as FsmoadGetUploadsRequest,
     GetUploadsRequestQuery as FsmoadGetUploadsRequestQuery,
     GetWorkspaceByIdRequest as FsmoadGetWorkspaceByIdRequest,
