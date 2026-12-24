@@ -10,6 +10,7 @@ import { RequestInterceptorService } from './request-interceptor.service.ts';
 import { ApplicationsRequestService } from './requests/applications.service.ts';
 import { FilesRequestService } from './requests/files.service.ts';
 import { HealthRequestsService } from './requests/health.service.ts';
+import { UploadsRequestService } from './requests/uploads.service.ts';
 import { WorkspacesRequestService } from './requests/workspaces.service.ts';
 
 export class FsmoadApiClient {
@@ -22,6 +23,7 @@ export class FsmoadApiClient {
     public readonly health: HealthRequestsService['calls'];
     public readonly v1: {
         readonly applications: ApplicationsRequestService['calls'];
+        readonly uploads: UploadsRequestService['calls'];
         readonly files: FilesRequestService['calls'];
         readonly workspaces: WorkspacesRequestService['calls'];
     };
@@ -75,6 +77,10 @@ export class FsmoadApiClient {
             }).calls,
 
             files: new FilesRequestService({
+                requestsInterceptorService: this._requestInterceptorService,
+            }).calls,
+
+            uploads: new UploadsRequestService({
                 requestsInterceptorService: this._requestInterceptorService,
             }).calls,
 
