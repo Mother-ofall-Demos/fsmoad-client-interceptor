@@ -8,6 +8,8 @@ import type {
     GetFileContentByWorkspaceSlugRequest,
     GetFilesRequest,
     HeadFileContentRequest,
+    RestoreFileByIdRequest,
+    RestoreFileByIdResponse,
     UpdateFileByIdRequest,
     UpdateFileWorkspaceRequest,
     UpdateFileWorkspaceResponse,
@@ -42,7 +44,10 @@ type FilesCalls = {
             content: (params: HeadFileContentRequest) => Promise<Response>;
         };
     };
-    post: (params: UploadFileRequest) => Promise<FileResponse>;
+    post: {
+        (params: UploadFileRequest): Promise<FileResponse>;
+        restore: (params: RestoreFileByIdRequest) => Promise<RestoreFileByIdResponse>;
+    };
     patch: {
         (params: UpdateFileByIdRequest): Promise<FileResponse>;
         workspace: (params: UpdateFileWorkspaceRequest) => Promise<UpdateFileWorkspaceResponse>;
@@ -78,6 +83,9 @@ export class FilesRequestService
                 content: this._getFileContentByWorkspaceSlug.bind(this),
             },
         });
+        const post = Object.assign(this._uploadFile.bind(this), {
+            restore: this._restoreFileById.bind(this),
+        });
         const patch = Object.assign(this._updateFileById.bind(this), {
             workspace: this._updateFileWorkspace.bind(this),
         });
@@ -89,7 +97,7 @@ export class FilesRequestService
                     content: this._headFileContent.bind(this),
                 },
             },
-            post: this._uploadFile.bind(this),
+            post,
             patch,
             delete: this._deleteFileById.bind(this),
         };
@@ -204,6 +212,25 @@ export class FilesRequestService
             this._buildUrl(HTTP_METHODS.POST, '1', ''),
             { ...params, body },
         );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as FileResponse;
+    }
+
+    private async _restoreFileById(
+        params: RestoreFileByIdRequest,
+    ): Promise<RestoreFileByIdResponse> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.POST, '1', '/:fileId/restore'),
+            params,
+        );
+
+        if (response.status === 304) {
+            return;
+        }
 
         if (!response.ok) {
             throw await this._buildApiError(response);

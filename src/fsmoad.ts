@@ -36,6 +36,8 @@ export type {
     HealthStatus,
     JsonValue,
     PaginationMetadata,
+    RestoreFileByIdRequest,
+    RestoreFileByIdResponse,
     UpdateFileByIdRequest,
     UpdateFileByIdRequestBody,
     UpdateFileByIdRequestQuery,

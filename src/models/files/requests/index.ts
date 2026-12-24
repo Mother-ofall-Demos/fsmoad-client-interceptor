@@ -15,6 +15,7 @@ export type {
     HeadFileContentRequest as HeadFileContent,
     HeadFileContentRequestQuery as HeadFileContentQuery,
 } from './head-file-content.model.ts';
+export type { RestoreFileByIdRequest as RestoreFileById } from './restore-file-by-id.model.ts';
 export type {
     UpdateFileByIdRequest as UpdateFileById,
     UpdateFileByIdRequestBody as UpdateFileByIdBody,

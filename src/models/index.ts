@@ -20,6 +20,7 @@ export type {
     HeadFileContentRequest,
     HeadFileContentRequestQuery,
 } from './files/requests/head-file-content.model.ts';
+export type { RestoreFileByIdRequest } from './files/requests/restore-file-by-id.model.ts';
 export type {
     UpdateFileByIdRequest,
     UpdateFileByIdRequestBody,
@@ -37,6 +38,7 @@ export type {
     UploadFileRequestQuery,
 } from './files/requests/upload-file.model.ts';
 export type { FileResponse, FilesResponse } from './files/responses/files.model.ts';
+export type { RestoreFileByIdResponse } from './files/responses/restore-file-by-id.model.ts';
 export type { UpdateFileWorkspaceResponse } from './files/responses/update-file-workspace.model.ts';
 export type {
     HealthComponent,

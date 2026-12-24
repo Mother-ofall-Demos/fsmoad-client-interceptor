@@ -51,6 +51,8 @@ export type {
     HealthStatus as FsmoadHealthStatus,
     JsonValue as FsmoadJsonValue,
     PaginationMetadata as FsmoadPaginationMetadata,
+    RestoreFileByIdRequest as FsmoadRestoreFileByIdRequest,
+    RestoreFileByIdResponse as FsmoadRestoreFileByIdResponse,
     UpdateFileByIdRequest as FsmoadUpdateFileByIdRequest,
     UpdateFileByIdRequestBody as FsmoadUpdateFileByIdRequestBody,
     UpdateFileByIdRequestQuery as FsmoadUpdateFileByIdRequestQuery,
