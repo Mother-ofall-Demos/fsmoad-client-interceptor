@@ -11,6 +11,7 @@ export type {
     GetUploadsRequestQuery as GetUploadsQuery,
 } from './get-uploads.model.ts';
 export type { HeadUploadByIdRequest as HeadUploadById } from './head-upload-by-id.model.ts';
+export type { UploadSessionPartByIdentifierRequest as UploadSessionPartByIdentifier } from './upload-session-part-by-identifier.model.ts';
 export type {
     UploadSessionPartRequest as UploadSessionPart,
     UploadSessionPartRequestBody as UploadSessionPartBody,

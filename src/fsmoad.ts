@@ -78,6 +78,7 @@ export type {
     UpdateWorkspaceSlugRequestQuery,
     UploadChunkResponse,
     UploadResponse,
+    UploadSessionPartByIdentifierRequest,
     UploadSessionPartRequest,
     UploadSessionPartRequestBody,
     UploadSessionPartRequestHeaders,

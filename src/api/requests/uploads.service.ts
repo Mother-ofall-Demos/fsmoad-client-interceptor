@@ -7,7 +7,9 @@ import type {
     HeadUploadByIdRequest,
     UploadChunkResponse,
     UploadResponse,
+    UploadSessionPartByIdentifierRequest,
     UploadSessionPartRequest,
+    UploadSessionPartRequestBody,
     UploadsResponse,
 } from '../../models/index.ts';
 import type { RequestServicePort } from '../../ports/request-service.port.ts';
@@ -29,6 +31,10 @@ type UploadsCalls = {
         byId: (params: HeadUploadByIdRequest) => Promise<Response>;
     };
     post: (params: CreateUploadSessionRequest) => Promise<UploadResponse>;
+    put: {
+        /** Uploads one complete part of at most 5 MiB, identified by UUID or part sign. */
+        part: (params: UploadSessionPartByIdentifierRequest) => Promise<UploadChunkResponse>;
+    };
     /** Uploads one complete part of at most 5 MiB at the required byte offset. */
     patch: (params: UploadSessionPartRequest) => Promise<UploadChunkResponse>;
     /** Cancels the upload session and removes its staging parts. */
@@ -64,6 +70,9 @@ export class UploadsRequestService
                 byId: this._headUploadById.bind(this),
             },
             post: this._createUploadSession.bind(this),
+            put: {
+                part: this._uploadSessionPartByIdentifier.bind(this),
+            },
             patch: this._uploadSessionPart.bind(this),
             delete: this._deleteUploadById.bind(this),
         };
@@ -139,15 +148,27 @@ export class UploadsRequestService
     private async _uploadSessionPart(
         params: UploadSessionPartRequest,
     ): Promise<UploadChunkResponse> {
-        const body =
-            params.body instanceof Blob ||
-            params.body instanceof ArrayBuffer ||
-            ArrayBuffer.isView(params.body)
-                ? params.body
-                : new Blob([await params.body.arrayBuffer()]);
+        const body = await this._toUploadPartBody(params.body);
 
         const response = await this._requestsInterceptorService.request(
             this._buildUrl(HTTP_METHODS.PATCH, '1', '/:uploadId'),
+            { ...params, body },
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as UploadChunkResponse;
+    }
+
+    private async _uploadSessionPartByIdentifier(
+        params: UploadSessionPartByIdentifierRequest,
+    ): Promise<UploadChunkResponse> {
+        const body = await this._toUploadPartBody(params.body);
+
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.PUT, '1', '/:uploadId/parts/:partIdentifier'),
             { ...params, body },
         );
 
@@ -167,5 +188,13 @@ export class UploadsRequestService
         if (!response.ok) {
             throw await this._buildApiError(response);
         }
+    }
+
+    private async _toUploadPartBody(
+        body: UploadSessionPartRequestBody,
+    ): Promise<Blob | BufferSource> {
+        return body instanceof Blob || body instanceof ArrayBuffer || ArrayBuffer.isView(body)
+            ? body
+            : new Blob([await body.arrayBuffer()]);
     }
 }

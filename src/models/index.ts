@@ -58,6 +58,7 @@ export type {
     GetUploadsRequestQuery,
 } from './uploads/requests/get-uploads.model.ts';
 export type { HeadUploadByIdRequest } from './uploads/requests/head-upload-by-id.model.ts';
+export type { UploadSessionPartByIdentifierRequest } from './uploads/requests/upload-session-part-by-identifier.model.ts';
 export type {
     UploadSessionPartRequest,
     UploadSessionPartRequestBody,

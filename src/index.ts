@@ -87,6 +87,7 @@ export type {
     UpdateWorkspaceSlugRequestQuery as FsmoadUpdateWorkspaceSlugRequestQuery,
     UploadChunkResponse as FsmoadUploadChunkResponse,
     UploadResponse as FsmoadUploadResponse,
+    UploadSessionPartByIdentifierRequest as FsmoadUploadSessionPartByIdentifierRequest,
     UploadSessionPartRequest as FsmoadUploadSessionPartRequest,
     UploadSessionPartRequestBody as FsmoadUploadSessionPartRequestBody,
     UploadSessionPartRequestHeaders as FsmoadUploadSessionPartRequestHeaders,
