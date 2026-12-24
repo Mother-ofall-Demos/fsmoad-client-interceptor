@@ -45,6 +45,29 @@ export type {
     HealthResponse,
     HealthStatus,
 } from './health/responses/health.model.ts';
+export type { CompleteUploadSessionRequest } from './uploads/requests/complete-upload-session.model.ts';
+export type {
+    CreateUploadSessionRequest,
+    CreateUploadSessionRequestBody,
+    CreateUploadSessionRequestQuery,
+} from './uploads/requests/create-upload-session.model.ts';
+export type { DeleteUploadByIdRequest } from './uploads/requests/delete-upload-by-id.model.ts';
+export type { GetUploadByIdRequest } from './uploads/requests/get-upload-by-id.model.ts';
+export type { GetUploadPartRequest } from './uploads/requests/get-upload-part.model.ts';
+export type {
+    GetUploadsRequest,
+    GetUploadsRequestQuery,
+} from './uploads/requests/get-uploads.model.ts';
+export type { HeadUploadByIdRequest } from './uploads/requests/head-upload-by-id.model.ts';
+export type { UploadSessionPartByIdentifierRequest } from './uploads/requests/upload-session-part-by-identifier.model.ts';
+export type {
+    UploadSessionPartRequest,
+    UploadSessionPartRequestBody,
+    UploadSessionPartRequestHeaders,
+    UploadSessionPartRequestQuery,
+} from './uploads/requests/upload-session-part.model.ts';
+export type { UploadChunkResponse } from './uploads/responses/upload-chunk.model.ts';
+export type { UploadResponse, UploadsResponse } from './uploads/responses/uploads.model.ts';
 export type {
     CreateWorkspaceRequest,
     CreateWorkspaceRequestBody,
@@ -87,4 +110,5 @@ export type {
 export * as applications from './applications/index.ts';
 export * as files from './files/index.ts';
 export * as health from './health/index.ts';
+export * as uploads from './uploads/index.ts';
 export * as workspaces from './workspaces/index.ts';
