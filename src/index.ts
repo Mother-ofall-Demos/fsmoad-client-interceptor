@@ -11,10 +11,14 @@ export { FsmoadApiClient } from './api/client.service.ts';
 export type {
     ApiClientConfig as FsmoadApiClientConfig,
     FileContentDisposition as FsmoadFileContentDisposition,
+    UploadStatus as FsmoadUploadStatus,
+    UploadChunkStatus as FsmoadUploadChunkStatus,
 } from './types/index.ts';
 export {
     FILE_CONTENT_DISPOSITIONS as FSMOAD_FILE_CONTENT_DISPOSITIONS,
     FILE_STATUSES as FSMOAD_FILE_STATUSES,
+    UPLOAD_STATUSES as FSMOAD_UPLOAD_STATUSES,
+    UPLOAD_CHUNK_STATUSES as FSMOAD_UPLOAD_CHUNK_STATUSES,
 } from './types/index.ts';
 export type {
     ApiErrorResponse as FsmoadApiErrorResponse,
@@ -39,6 +43,8 @@ export type {
     GetFileContentRequestHeaders as FsmoadGetFileContentRequestHeaders,
     GetFilesRequest as FsmoadGetFilesRequest,
     GetFilesRequestQuery as FsmoadGetFilesRequestQuery,
+    GetUploadsRequest as FsmoadGetUploadsRequest,
+    GetUploadsRequestQuery as FsmoadGetUploadsRequestQuery,
     GetWorkspaceByIdRequest as FsmoadGetWorkspaceByIdRequest,
     GetWorkspaceNameExistsRequest as FsmoadGetWorkspaceNameExistsRequest,
     GetWorkspaceNameExistsRequestQuery as FsmoadGetWorkspaceNameExistsRequestQuery,
@@ -72,6 +78,9 @@ export type {
     UpdateWorkspaceSlugRequest as FsmoadUpdateWorkspaceSlugRequest,
     UpdateWorkspaceSlugRequestBody as FsmoadUpdateWorkspaceSlugRequestBody,
     UpdateWorkspaceSlugRequestQuery as FsmoadUpdateWorkspaceSlugRequestQuery,
+    UploadChunkResponse as FsmoadUploadChunkResponse,
+    UploadResponse as FsmoadUploadResponse,
+    UploadsResponse as FsmoadUploadsResponse,
     WorkspaceNameExistsResponse as FsmoadWorkspaceNameExistsResponse,
     WorkspaceResponse as FsmoadWorkspaceResponse,
     WorkspaceSlugExistsResponse as FsmoadWorkspaceSlugExistsResponse,

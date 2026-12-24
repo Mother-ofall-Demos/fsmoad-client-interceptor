@@ -1,8 +1,12 @@
+import type { GetUploadsRequest, UploadsResponse } from '../../models/index.ts';
 import type { RequestServicePort } from '../../ports/request-service.port.ts';
+import { HTTP_METHODS } from '../../types/http-methods.type.ts';
 import type { RequestInterceptorService } from '../request-interceptor.service.ts';
 import { BaseRequestService } from './base.service.ts';
 
-type UploadsCalls = Record<string, never>;
+type UploadsCalls = {
+    get: (params?: GetUploadsRequest) => Promise<UploadsResponse>;
+};
 
 export class UploadsRequestService
     extends BaseRequestService
@@ -20,6 +24,21 @@ export class UploadsRequestService
     }
 
     public get calls(): UploadsCalls {
-        return {};
+        return {
+            get: this._getAllUploads.bind(this),
+        };
+    }
+
+    private async _getAllUploads(params?: GetUploadsRequest): Promise<UploadsResponse> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.GET, '1', ''),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as UploadsResponse;
     }
 }

@@ -46,6 +46,12 @@ export type {
     HealthStatus,
 } from './health/responses/health.model.ts';
 export type {
+    GetUploadsRequest,
+    GetUploadsRequestQuery,
+} from './uploads/requests/get-uploads.model.ts';
+export type { UploadChunkResponse } from './uploads/responses/upload-chunk.model.ts';
+export type { UploadResponse, UploadsResponse } from './uploads/responses/uploads.model.ts';
+export type {
     CreateWorkspaceRequest,
     CreateWorkspaceRequestBody,
     CreateWorkspaceRequestQuery,
@@ -87,4 +93,5 @@ export type {
 export * as applications from './applications/index.ts';
 export * as files from './files/index.ts';
 export * as health from './health/index.ts';
+export * as uploads from './uploads/index.ts';
 export * as workspaces from './workspaces/index.ts';
