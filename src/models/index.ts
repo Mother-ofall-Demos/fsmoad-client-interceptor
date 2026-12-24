@@ -50,6 +50,7 @@ export type {
     CreateUploadSessionRequestBody,
     CreateUploadSessionRequestQuery,
 } from './uploads/requests/create-upload-session.model.ts';
+export type { DeleteUploadByIdRequest } from './uploads/requests/delete-upload-by-id.model.ts';
 export type { GetUploadByIdRequest } from './uploads/requests/get-upload-by-id.model.ts';
 export type {
     GetUploadsRequest,

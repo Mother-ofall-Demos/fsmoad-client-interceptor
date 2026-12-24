@@ -24,6 +24,7 @@ export type {
     CreateWorkspaceRequestBody,
     CreateWorkspaceRequestQuery,
     DeleteFileByIdRequest,
+    DeleteUploadByIdRequest,
     DeleteWorkspaceByIdRequest,
     DeleteWorkspaceByIdRequestBody,
     FileResponse,

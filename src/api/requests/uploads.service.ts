@@ -1,5 +1,6 @@
 import type {
     CreateUploadSessionRequest,
+    DeleteUploadByIdRequest,
     GetUploadByIdRequest,
     GetUploadsRequest,
     HeadUploadByIdRequest,
@@ -25,6 +26,8 @@ type UploadsCalls = {
     post: (params: CreateUploadSessionRequest) => Promise<UploadResponse>;
     /** Uploads one complete part of at most 5 MiB at the required byte offset. */
     patch: (params: UploadSessionPartRequest) => Promise<UploadChunkResponse>;
+    /** Cancels the upload session and removes its staging parts. */
+    delete: (params: DeleteUploadByIdRequest) => Promise<void>;
 };
 
 export class UploadsRequestService
@@ -54,6 +57,7 @@ export class UploadsRequestService
             },
             post: this._createUploadSession.bind(this),
             patch: this._uploadSessionPart.bind(this),
+            delete: this._deleteUploadById.bind(this),
         };
     }
 
@@ -131,5 +135,16 @@ export class UploadsRequestService
         }
 
         return (await response.json()) as UploadChunkResponse;
+    }
+
+    private async _deleteUploadById(params: DeleteUploadByIdRequest): Promise<void> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.DELETE, '1', '/:uploadId'),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
     }
 }
