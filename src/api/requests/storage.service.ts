@@ -1,28 +1,26 @@
 import type {
-    ApplicationQuotaStorageResponse,
-    ApplicationReservedStorageResponse,
-    ApplicationStorageResponse,
-    ApplicationUsedStorageResponse,
+    QuotaStorageResponse,
+    ReservedStorageResponse,
+    StorageResponse,
+    UsedStorageResponse,
 } from '../../models/index.ts';
 import type { RequestServicePort } from '../../ports/index.ts';
 import { HTTP_METHODS } from '../../types/http-methods.type.ts';
 import type { RequestInterceptorService } from '../request-interceptor.service.ts';
 import { BaseRequestService } from './base.service.ts';
 
-type ApplicationsCalls = {
+type StorageCalls = {
     get: {
-        storage: {
-            (): Promise<ApplicationStorageResponse>;
-            used: () => Promise<ApplicationUsedStorageResponse>;
-            reserved: () => Promise<ApplicationReservedStorageResponse>;
-            quota: () => Promise<ApplicationQuotaStorageResponse>;
-        };
+        (): Promise<StorageResponse>;
+        used: () => Promise<UsedStorageResponse>;
+        reserved: () => Promise<ReservedStorageResponse>;
+        quota: () => Promise<QuotaStorageResponse>;
     };
 };
 
-export class ApplicationsRequestService
+export class StorageRequestService
     extends BaseRequestService
-    implements RequestServicePort<ApplicationsCalls>
+    implements RequestServicePort<StorageCalls>
 {
     private readonly _requestsInterceptorService: RequestInterceptorService;
 
@@ -35,21 +33,19 @@ export class ApplicationsRequestService
         this._requestsInterceptorService = requestsInterceptorService;
     }
 
-    public get calls(): ApplicationsCalls {
-        const storage = Object.assign(this._getStorage.bind(this), {
+    public get calls(): StorageCalls {
+        const get = Object.assign(this._getStorage.bind(this), {
             used: this._getUsedStorage.bind(this),
             reserved: this._getReservedStorage.bind(this),
             quota: this._getQuotaStorage.bind(this),
         });
 
         return {
-            get: {
-                storage,
-            },
+            get,
         };
     }
 
-    private async _getStorage(): Promise<ApplicationStorageResponse> {
+    private async _getStorage(): Promise<StorageResponse> {
         const response = await this._requestsInterceptorService.request(
             this._buildUrl(HTTP_METHODS.GET, '1', ''),
         );
@@ -58,10 +54,10 @@ export class ApplicationsRequestService
             throw await this._buildApiError(response);
         }
 
-        return (await response.json()) as ApplicationStorageResponse;
+        return (await response.json()) as StorageResponse;
     }
 
-    private async _getUsedStorage(): Promise<ApplicationUsedStorageResponse> {
+    private async _getUsedStorage(): Promise<UsedStorageResponse> {
         const response = await this._requestsInterceptorService.request(
             this._buildUrl(HTTP_METHODS.GET, '1', '/used'),
         );
@@ -70,10 +66,10 @@ export class ApplicationsRequestService
             throw await this._buildApiError(response);
         }
 
-        return (await response.json()) as ApplicationUsedStorageResponse;
+        return (await response.json()) as UsedStorageResponse;
     }
 
-    private async _getReservedStorage(): Promise<ApplicationReservedStorageResponse> {
+    private async _getReservedStorage(): Promise<ReservedStorageResponse> {
         const response = await this._requestsInterceptorService.request(
             this._buildUrl(HTTP_METHODS.GET, '1', '/reserved'),
         );
@@ -82,10 +78,10 @@ export class ApplicationsRequestService
             throw await this._buildApiError(response);
         }
 
-        return (await response.json()) as ApplicationReservedStorageResponse;
+        return (await response.json()) as ReservedStorageResponse;
     }
 
-    private async _getQuotaStorage(): Promise<ApplicationQuotaStorageResponse> {
+    private async _getQuotaStorage(): Promise<QuotaStorageResponse> {
         const response = await this._requestsInterceptorService.request(
             this._buildUrl(HTTP_METHODS.GET, '1', '/quota'),
         );
@@ -94,6 +90,6 @@ export class ApplicationsRequestService
             throw await this._buildApiError(response);
         }
 
-        return (await response.json()) as ApplicationQuotaStorageResponse;
+        return (await response.json()) as QuotaStorageResponse;
     }
 }

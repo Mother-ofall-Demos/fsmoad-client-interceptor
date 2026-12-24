@@ -7,7 +7,7 @@ import {
 } from '../errors/exceptions/index.ts';
 import type { ApiClientConfig } from '../types/index.ts';
 import { RequestInterceptorService } from './request-interceptor.service.ts';
-import { ApplicationsRequestService } from './requests/applications.service.ts';
+import { StorageRequestService } from './requests/storage.service.ts';
 import { FilesRequestService } from './requests/files.service.ts';
 import { HealthRequestsService } from './requests/health.service.ts';
 import { UploadsRequestService } from './requests/uploads.service.ts';
@@ -22,7 +22,7 @@ export class FsmoadApiClient {
     // exported API calls
     public readonly health: HealthRequestsService['calls'];
     public readonly v1: {
-        readonly applications: ApplicationsRequestService['calls'];
+        readonly storage: StorageRequestService['calls'];
         readonly uploads: UploadsRequestService['calls'];
         readonly files: FilesRequestService['calls'];
         readonly workspaces: WorkspacesRequestService['calls'];
@@ -72,7 +72,7 @@ export class FsmoadApiClient {
 
     private _initializeV1ApiCalls() {
         return {
-            applications: new ApplicationsRequestService({
+            storage: new StorageRequestService({
                 requestsInterceptorService: this._requestInterceptorService,
             }).calls,
 

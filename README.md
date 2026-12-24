@@ -22,7 +22,7 @@ exposed by this library.
 - [Workspaces](#workspaces)
 - [Files](#files)
 - [Upload sessions](#upload-sessions)
-- [Application storage](#application-storage)
+- [Storage](#storage)
 - [Health checks](#health-checks)
 - [Types, constants, and response models](#types-constants-and-response-models)
 - [Error handling](#error-handling)
@@ -543,23 +543,23 @@ await client.v1.uploads.delete({ path: { uploadId: 'YOUR_UPLOAD_UUID' } });
 
 Successful cancellation returns no body.
 
-## Application storage
+## Storage
 
-Storage methods use the authenticated application's key. Their public method group is named
-`applications`, while the HTTP routes are under `/v1/storage`.
+Storage methods report quota, used bytes, and reserved bytes for the authenticated application.
+All method names in this table are relative to `client.v1.storage`.
 
-| Method on `client.v1.applications` | HTTP endpoint              | Resolved value               |
-| ---------------------------------- | -------------------------- | ---------------------------- |
-| `get.storage()`                    | `GET /v1/storage`          | `ApplicationStorageResponse` |
-| `get.storage.used()`               | `GET /v1/storage/used`     | `{ usedBytes: string }`      |
-| `get.storage.reserved()`           | `GET /v1/storage/reserved` | `{ reservedBytes: string }`  |
-| `get.storage.quota()`              | `GET /v1/storage/quota`    | `{ quotaBytes: string }`     |
+| Method           | HTTP endpoint              | Resolved value              |
+| ---------------- | -------------------------- | --------------------------- |
+| `get()`          | `GET /v1/storage`          | `StorageResponse`           |
+| `get.used()`     | `GET /v1/storage/used`     | `{ usedBytes: string }`     |
+| `get.reserved()` | `GET /v1/storage/reserved` | `{ reservedBytes: string }` |
+| `get.quota()`    | `GET /v1/storage/quota`    | `{ quotaBytes: string }`    |
 
 ```ts
-const storage = await client.v1.applications.get.storage();
-const usedStorage = await client.v1.applications.get.storage.used();
-const reservedStorage = await client.v1.applications.get.storage.reserved();
-const storageQuota = await client.v1.applications.get.storage.quota();
+const storage = await client.v1.storage.get();
+const usedStorage = await client.v1.storage.get.used();
+const reservedStorage = await client.v1.storage.get.reserved();
+const storageQuota = await client.v1.storage.get.quota();
 ```
 
 The combined response contains `totalQuotaBytes`, `usedBytes`, `reservedBytes`, and `sumedUsedBytes`
@@ -608,7 +608,7 @@ const namespacedRequest: Fsmoad.GetFilesRequest = filesRequest;
 const resourceRequest: Fsmoad.models.files.requests.GetFiles = namespacedRequest;
 ```
 
-Resource namespaces under `Fsmoad.models` include `applications`, `health`, `workspaces`, `files`,
+Resource namespaces under `Fsmoad.models` include `storage`, `health`, `workspaces`, `files`,
 and `uploads`, with request and/or response barrels. For example,
 `Fsmoad.models.uploads.requests.CompleteUploadSession` aliases `Fsmoad.CompleteUploadSessionRequest`.
 Error classes and constants are also available under `Fsmoad.errors.exceptions` and
@@ -629,15 +629,15 @@ These are constant objects with uppercase keys and derived TypeScript value-unio
 
 ### Response model details
 
-| Model                        | Contents                                                                                                                                                                               | Declaration                                                           |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `WorkspaceResponse`          | Workspace identity, title, description, name, slug, and timestamps.                                                                                                                    | [Workspaces](./src/models/workspaces/responses/workspaces.model.ts)   |
-| `FileResponse`               | Identity, name, namespace, MIME type, extension, JSON metadata, byte size, status, row version, lifecycle timestamps, nullable workspace, and versioned content paths.                 | [Files](./src/models/files/responses/files.model.ts)                  |
-| `UploadResponse`             | Session identity, file details, total byte size, metadata, status, creation/progress/completion/expiry timestamps, nullable workspace, nullable last uploaded chunk, and `fileChunks`. | [Upload sessions](./src/models/uploads/responses/uploads.model.ts)    |
-| `UploadChunkResponse`        | Part identity and sign, byte range, status, committed offset, and creation/completion timestamps.                                                                                      | [Upload chunks](./src/models/uploads/responses/upload-chunk.model.ts) |
-| `PaginationMetadata`         | Page, limit, page/record totals, and next/previous-page flags.                                                                                                                         | [Pagination](./src/models/pagination-metadata.model.ts)               |
-| `HealthResponse`             | Overall and component statuses plus timestamp.                                                                                                                                         | [Health](./src/models/health/responses/health.model.ts)               |
-| `ApplicationStorageResponse` | Combined application quota, usage, reservations, and combined usage.                                                                                                                   | [Storage](./src/models/applications/responses/storage.model.ts)       |
+| Model                 | Contents                                                                                                                                                                               | Declaration                                                           |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `WorkspaceResponse`   | Workspace identity, title, description, name, slug, and timestamps.                                                                                                                    | [Workspaces](./src/models/workspaces/responses/workspaces.model.ts)   |
+| `FileResponse`        | Identity, name, namespace, MIME type, extension, JSON metadata, byte size, status, row version, lifecycle timestamps, nullable workspace, and versioned content paths.                 | [Files](./src/models/files/responses/files.model.ts)                  |
+| `UploadResponse`      | Session identity, file details, total byte size, metadata, status, creation/progress/completion/expiry timestamps, nullable workspace, nullable last uploaded chunk, and `fileChunks`. | [Upload sessions](./src/models/uploads/responses/uploads.model.ts)    |
+| `UploadChunkResponse` | Part identity and sign, byte range, status, committed offset, and creation/completion timestamps.                                                                                      | [Upload chunks](./src/models/uploads/responses/upload-chunk.model.ts) |
+| `PaginationMetadata`  | Page, limit, page/record totals, and next/previous-page flags.                                                                                                                         | [Pagination](./src/models/pagination-metadata.model.ts)               |
+| `HealthResponse`      | Overall and component statuses plus timestamp.                                                                                                                                         | [Health](./src/models/health/responses/health.model.ts)               |
+| `StorageResponse`     | Combined application quota, usage, reservations, and combined usage.                                                                                                                   | [Storage](./src/models/storage/responses/storage.model.ts)            |
 
 File `sizeBytes` and `rowVersion`, upload `totalSizeBytes`, and chunk byte positions and committed
 offsets are strings, preserving large integer values. Timestamps remain strings. File lifecycle

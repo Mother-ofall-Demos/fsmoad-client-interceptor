@@ -1,4 +1,4 @@
-export interface ApplicationStorageResponse {
+export interface StorageResponse {
     totalQuotaBytes: string;
     usedBytes: string;
     reservedBytes: string;
