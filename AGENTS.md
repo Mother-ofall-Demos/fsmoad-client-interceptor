@@ -5,8 +5,9 @@ focused on the requested behavior.
 
 ## Project and commands
 
-`fsmoad-client-interceptor` is an ESM TypeScript client for the FSMOAD files-api. Use Node.js 24 for
-development (`.nvmrc`), while preserving the package's Node.js 18+ compatibility and browser support.
+`@mother-ofall-demos/fsmoad-client-interceptor` is an ESM TypeScript client for the FSMOAD files-api.
+Use Node.js 24 for development (`.nvmrc`), while preserving the package's Node.js 18+ compatibility
+and browser support.
 The build emits JavaScript, declarations, and source maps into the ignored `dist/` directory.
 Make implementation changes in `src/`; regenerate build output through the build script.
 
@@ -116,6 +117,13 @@ Implement the requested endpoints and preserve existing call signatures.
 
 Run `npm run check` and `npm run build` for TypeScript or API changes. For Markdown-only changes,
 run the formatting check. Review the final diff and run `git diff --check`.
+
+CI reuses `.github/workflows/checks.yml` to check, build, and install the packed package in a clean
+consumer. It verifies ESM imports on Node.js 24 and 18.0.0, plus TypeScript resolution for NodeNext
+and browser bundlers. Release checks disable npm caching and retain the verified tarball for the
+publish job. Keep Husky and Concurrently as development dependencies; the library has no runtime
+dependencies. Follow `DEPLOYMENT.md` for first-time npm setup and stable, unprefixed version tags
+from `master`. Publishing uses the `npm` GitHub environment and npm trusted publishing.
 
 There is currently no configured test runner or test script. For request behavior changes, use
 focused checks with mocked fetch where useful: verify method, URL, encoded parameters, headers,
