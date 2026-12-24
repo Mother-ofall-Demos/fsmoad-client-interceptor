@@ -1,4 +1,9 @@
 export type {
+    CreateUploadSessionRequest as CreateUploadSession,
+    CreateUploadSessionRequestBody as CreateUploadSessionBody,
+    CreateUploadSessionRequestQuery as CreateUploadSessionQuery,
+} from './create-upload-session.model.ts';
+export type {
     GetUploadsRequest as GetUploads,
     GetUploadsRequestQuery as GetUploadsQuery,
 } from './get-uploads.model.ts';

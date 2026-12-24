@@ -1,4 +1,9 @@
-import type { GetUploadsRequest, UploadsResponse } from '../../models/index.ts';
+import type {
+    CreateUploadSessionRequest,
+    GetUploadsRequest,
+    UploadResponse,
+    UploadsResponse,
+} from '../../models/index.ts';
 import type { RequestServicePort } from '../../ports/request-service.port.ts';
 import { HTTP_METHODS } from '../../types/http-methods.type.ts';
 import type { RequestInterceptorService } from '../request-interceptor.service.ts';
@@ -6,6 +11,7 @@ import { BaseRequestService } from './base.service.ts';
 
 type UploadsCalls = {
     get: (params?: GetUploadsRequest) => Promise<UploadsResponse>;
+    post: (params: CreateUploadSessionRequest) => Promise<UploadResponse>;
 };
 
 export class UploadsRequestService
@@ -26,6 +32,7 @@ export class UploadsRequestService
     public get calls(): UploadsCalls {
         return {
             get: this._getAllUploads.bind(this),
+            post: this._createUploadSession.bind(this),
         };
     }
 
@@ -40,5 +47,20 @@ export class UploadsRequestService
         }
 
         return (await response.json()) as UploadsResponse;
+    }
+
+    private async _createUploadSession(
+        params: CreateUploadSessionRequest,
+    ): Promise<UploadResponse> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.POST, '1', ''),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as UploadResponse;
     }
 }

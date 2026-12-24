@@ -46,6 +46,11 @@ export type {
     HealthStatus,
 } from './health/responses/health.model.ts';
 export type {
+    CreateUploadSessionRequest,
+    CreateUploadSessionRequestBody,
+    CreateUploadSessionRequestQuery,
+} from './uploads/requests/create-upload-session.model.ts';
+export type {
     GetUploadsRequest,
     GetUploadsRequestQuery,
 } from './uploads/requests/get-uploads.model.ts';
