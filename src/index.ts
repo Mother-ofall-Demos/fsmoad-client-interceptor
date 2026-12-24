@@ -22,10 +22,10 @@ export {
 } from './types/index.ts';
 export type {
     ApiErrorResponse as FsmoadApiErrorResponse,
-    ApplicationQuotaStorageResponse as FsmoadApplicationQuotaStorageResponse,
-    ApplicationReservedStorageResponse as FsmoadApplicationReservedStorageResponse,
-    ApplicationStorageResponse as FsmoadApplicationStorageResponse,
-    ApplicationUsedStorageResponse as FsmoadApplicationUsedStorageResponse,
+    QuotaStorageResponse as FsmoadQuotaStorageResponse,
+    ReservedStorageResponse as FsmoadReservedStorageResponse,
+    StorageResponse as FsmoadStorageResponse,
+    UsedStorageResponse as FsmoadUsedStorageResponse,
     CompleteUploadSessionRequest as FsmoadCompleteUploadSessionRequest,
     CreateUploadSessionRequest as FsmoadCreateUploadSessionRequest,
     CreateUploadSessionRequestBody as FsmoadCreateUploadSessionRequestBody,

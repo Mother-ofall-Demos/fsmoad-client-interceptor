@@ -13,10 +13,10 @@ export {
 } from './types/index.ts';
 export type {
     ApiErrorResponse,
-    ApplicationQuotaStorageResponse,
-    ApplicationReservedStorageResponse,
-    ApplicationStorageResponse,
-    ApplicationUsedStorageResponse,
+    QuotaStorageResponse,
+    ReservedStorageResponse,
+    StorageResponse,
+    UsedStorageResponse,
     CompleteUploadSessionRequest,
     CreateUploadSessionRequest,
     CreateUploadSessionRequestBody,
