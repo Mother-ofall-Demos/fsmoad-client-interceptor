@@ -1,8 +1,45 @@
 export type { ApiErrorResponse } from './api-error-response.model.ts';
+export type { JsonValue } from './json-value.model.ts';
+export type { PaginationMetadata } from './pagination-metadata.model.ts';
 export type { ApplicationStorageResponse } from './applications/responses/storage.model.ts';
 export type { ApplicationUsedStorageResponse } from './applications/responses/used-storage.model.ts';
 export type { ApplicationReservedStorageResponse } from './applications/responses/reserved-storage.model.ts';
 export type { ApplicationQuotaStorageResponse } from './applications/responses/quota-storage.model.ts';
+export type { FileStatus } from '../types/files/index.ts';
+export type { DeleteFileByIdRequest } from './files/requests/delete-file-by-id.model.ts';
+export type { GetFileByIdRequest } from './files/requests/get-file-by-id.model.ts';
+export type { GetFileContentByWorkspaceIdRequest } from './files/requests/get-file-content-by-workspace-id.model.ts';
+export type { GetFileContentByWorkspaceSlugRequest } from './files/requests/get-file-content-by-workspace-slug.model.ts';
+export type {
+    GetFileContentRequest,
+    GetFileContentRequestQuery,
+    GetFileContentRequestHeaders,
+} from './files/requests/get-file-content.model.ts';
+export type { GetFilesRequest, GetFilesRequestQuery } from './files/requests/get-files.model.ts';
+export type {
+    HeadFileContentRequest,
+    HeadFileContentRequestQuery,
+} from './files/requests/head-file-content.model.ts';
+export type { RestoreFileByIdRequest } from './files/requests/restore-file-by-id.model.ts';
+export type {
+    UpdateFileByIdRequest,
+    UpdateFileByIdRequestBody,
+    UpdateFileByIdRequestQuery,
+} from './files/requests/update-file-by-id.model.ts';
+export type {
+    UpdateFileWorkspaceRequest,
+    UpdateFileWorkspaceRequestBody,
+} from './files/requests/update-file-workspace.model.ts';
+export type {
+    UploadFileRequest,
+    UploadFileMultipartRequestBody,
+    UploadFileBinaryRequestBody,
+    UploadFileRequestHeaders,
+    UploadFileRequestQuery,
+} from './files/requests/upload-file.model.ts';
+export type { FileResponse, FilesResponse } from './files/responses/files.model.ts';
+export type { RestoreFileByIdResponse } from './files/responses/restore-file-by-id.model.ts';
+export type { UpdateFileWorkspaceResponse } from './files/responses/update-file-workspace.model.ts';
 export type {
     HealthComponent,
     HealthResponse,
@@ -48,5 +85,6 @@ export type {
 } from './workspaces/responses/workspaces.model.ts';
 
 export * as applications from './applications/index.ts';
+export * as files from './files/index.ts';
 export * as health from './health/index.ts';
 export * as workspaces from './workspaces/index.ts';
