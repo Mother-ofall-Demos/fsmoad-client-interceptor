@@ -9,6 +9,8 @@ import type {
     GetFilesRequest,
     HeadFileContentRequest,
     UpdateFileByIdRequest,
+    UpdateFileWorkspaceRequest,
+    UpdateFileWorkspaceResponse,
     UploadFileMultipartRequestBody,
     UploadFileRequest,
 } from '../../models/index.ts';
@@ -41,7 +43,10 @@ type FilesCalls = {
         };
     };
     post: (params: UploadFileRequest) => Promise<FileResponse>;
-    patch: (params: UpdateFileByIdRequest) => Promise<FileResponse>;
+    patch: {
+        (params: UpdateFileByIdRequest): Promise<FileResponse>;
+        workspace: (params: UpdateFileWorkspaceRequest) => Promise<UpdateFileWorkspaceResponse>;
+    };
     delete: (params: DeleteFileByIdRequest) => Promise<void>;
 };
 
@@ -73,6 +78,9 @@ export class FilesRequestService
                 content: this._getFileContentByWorkspaceSlug.bind(this),
             },
         });
+        const patch = Object.assign(this._updateFileById.bind(this), {
+            workspace: this._updateFileWorkspace.bind(this),
+        });
 
         return {
             get,
@@ -82,7 +90,7 @@ export class FilesRequestService
                 },
             },
             post: this._uploadFile.bind(this),
-            patch: this._updateFileById.bind(this),
+            patch,
             delete: this._deleteFileById.bind(this),
         };
     }
@@ -209,6 +217,25 @@ export class FilesRequestService
             this._buildUrl(HTTP_METHODS.PATCH, '1', '/:fileId'),
             params,
         );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as FileResponse;
+    }
+
+    private async _updateFileWorkspace(
+        params: UpdateFileWorkspaceRequest,
+    ): Promise<UpdateFileWorkspaceResponse> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.PATCH, '1', '/:fileId/workspace'),
+            params,
+        );
+
+        if (response.status === 304) {
+            return;
+        }
 
         if (!response.ok) {
             throw await this._buildApiError(response);

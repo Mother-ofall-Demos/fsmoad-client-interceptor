@@ -21,6 +21,10 @@ export type {
     UpdateFileByIdRequestQuery as UpdateFileByIdQuery,
 } from './update-file-by-id.model.ts';
 export type {
+    UpdateFileWorkspaceRequest as UpdateFileWorkspace,
+    UpdateFileWorkspaceRequestBody as UpdateFileWorkspaceBody,
+} from './update-file-workspace.model.ts';
+export type {
     UploadFileRequest as UploadFile,
     UploadFileMultipartRequestBody as UploadFileMultipartBody,
     UploadFileBinaryRequestBody as UploadFileBinaryBody,

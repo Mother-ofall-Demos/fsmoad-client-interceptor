@@ -26,6 +26,10 @@ export type {
     UpdateFileByIdRequestQuery,
 } from './files/requests/update-file-by-id.model.ts';
 export type {
+    UpdateFileWorkspaceRequest,
+    UpdateFileWorkspaceRequestBody,
+} from './files/requests/update-file-workspace.model.ts';
+export type {
     UploadFileRequest,
     UploadFileMultipartRequestBody,
     UploadFileBinaryRequestBody,
@@ -33,6 +37,7 @@ export type {
     UploadFileRequestQuery,
 } from './files/requests/upload-file.model.ts';
 export type { FileResponse, FilesResponse } from './files/responses/files.model.ts';
+export type { UpdateFileWorkspaceResponse } from './files/responses/update-file-workspace.model.ts';
 export type {
     HealthComponent,
     HealthResponse,
