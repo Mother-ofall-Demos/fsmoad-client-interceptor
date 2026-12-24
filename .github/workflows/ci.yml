@@ -1,39 +1,38 @@
 name: CI
 
 on:
-    push:
     pull_request:
+    push:
+        branches: ['**']
+    merge_group:
+        types: [checks_requested]
+    workflow_dispatch:
 
 permissions:
     contents: read
 
+concurrency:
+    group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: true
+
 jobs:
     checks:
-        name: ${{ matrix.name }}
+        name: Quality checks
+        uses: ./.github/workflows/checks.yml
+
+    required-checks:
+        name: Required checks
+        if: ${{ always() }}
+        needs: checks
         runs-on: ubuntu-latest
-        timeout-minutes: 10
-        strategy:
-            fail-fast: false
-            matrix:
-                include:
-                    - name: FORMAT
-                      script: format
-                    - name: TSC
-                      script: tsc
-                    - name: LINT
-                      script: lint
+        timeout-minutes: 5
+        permissions: {}
         steps:
-            - name: Check out repository
-              uses: actions/checkout@v7
-
-            - name: Set up Node.js
-              uses: actions/setup-node@v7
-              with:
-                  node-version-file: .nvmrc
-                  cache: npm
-
-            - name: Install dependencies
-              run: npm ci
-
-            - name: Run ${{ matrix.name }}
-              run: npm run ${{ matrix.script }}
+            - name: Require all checks to pass
+              env:
+                  CHECKS_RESULT: ${{ needs.checks.result }}
+              run: |
+                  if [ "$CHECKS_RESULT" != "success" ]; then
+                      echo "::error::Quality checks finished with status: $CHECKS_RESULT"
+                      exit 1
+                  fi
