@@ -47,6 +47,7 @@ export type {
     GetWorkspaceSlugExistsRequestQuery,
     HeadFileContentRequest,
     HeadFileContentRequestQuery,
+    HeadUploadByIdRequest,
     HealthComponent,
     HealthResponse,
     HealthStatus,

@@ -8,3 +8,4 @@ export type {
     GetUploadsRequest as GetUploads,
     GetUploadsRequestQuery as GetUploadsQuery,
 } from './get-uploads.model.ts';
+export type { HeadUploadByIdRequest as HeadUploadById } from './head-upload-by-id.model.ts';

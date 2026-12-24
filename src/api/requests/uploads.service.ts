@@ -2,6 +2,7 @@ import type {
     CreateUploadSessionRequest,
     GetUploadByIdRequest,
     GetUploadsRequest,
+    HeadUploadByIdRequest,
     UploadResponse,
     UploadsResponse,
 } from '../../models/index.ts';
@@ -14,6 +15,10 @@ type UploadsCalls = {
     get: {
         (params?: GetUploadsRequest): Promise<UploadsResponse>;
         byId: (params: GetUploadByIdRequest) => Promise<UploadResponse>;
+    };
+    head: {
+        /** Returns the Upload-Offset and Upload-Length headers without a response body. */
+        byId: (params: HeadUploadByIdRequest) => Promise<Response>;
     };
     post: (params: CreateUploadSessionRequest) => Promise<UploadResponse>;
 };
@@ -40,6 +45,9 @@ export class UploadsRequestService
 
         return {
             get,
+            head: {
+                byId: this._headUploadById.bind(this),
+            },
             post: this._createUploadSession.bind(this),
         };
     }
@@ -68,6 +76,19 @@ export class UploadsRequestService
         }
 
         return (await response.json()) as UploadResponse;
+    }
+
+    private async _headUploadById(params: HeadUploadByIdRequest): Promise<Response> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.HEAD, '1', '/:uploadId'),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response, { readBody: false });
+        }
+
+        return response;
     }
 
     private async _createUploadSession(

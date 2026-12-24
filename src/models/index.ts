@@ -55,6 +55,7 @@ export type {
     GetUploadsRequest,
     GetUploadsRequestQuery,
 } from './uploads/requests/get-uploads.model.ts';
+export type { HeadUploadByIdRequest } from './uploads/requests/head-upload-by-id.model.ts';
 export type { UploadChunkResponse } from './uploads/responses/upload-chunk.model.ts';
 export type { UploadResponse, UploadsResponse } from './uploads/responses/uploads.model.ts';
 export type {

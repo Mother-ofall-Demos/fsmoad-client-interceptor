@@ -56,6 +56,7 @@ export type {
     GetWorkspaceSlugExistsRequestQuery as FsmoadGetWorkspaceSlugExistsRequestQuery,
     HeadFileContentRequest as FsmoadHeadFileContentRequest,
     HeadFileContentRequestQuery as FsmoadHeadFileContentRequestQuery,
+    HeadUploadByIdRequest as FsmoadHeadUploadByIdRequest,
     HealthComponent as FsmoadHealthComponent,
     HealthResponse as FsmoadHealthResponse,
     HealthStatus as FsmoadHealthStatus,
