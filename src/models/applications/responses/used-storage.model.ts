@@ -1,3 +1,3 @@
 export interface ApplicationUsedStorageResponse {
-    used: number;
+    usedBytes: string;
 }

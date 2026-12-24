@@ -31,7 +31,7 @@ export class ApplicationsRequestService
     }: {
         requestsInterceptorService: RequestInterceptorService;
     }) {
-        super({ routesPrefix: '/applications' });
+        super({ routesPrefix: '/storage' });
         this._requestsInterceptorService = requestsInterceptorService;
     }
 
@@ -51,7 +51,7 @@ export class ApplicationsRequestService
 
     private async _getStorage(): Promise<ApplicationStorageResponse> {
         const response = await this._requestsInterceptorService.request(
-            this._buildUrl(HTTP_METHODS.GET, '1', '/storage'),
+            this._buildUrl(HTTP_METHODS.GET, '1', ''),
         );
 
         if (!response.ok) {
@@ -63,7 +63,7 @@ export class ApplicationsRequestService
 
     private async _getUsedStorage(): Promise<ApplicationUsedStorageResponse> {
         const response = await this._requestsInterceptorService.request(
-            this._buildUrl(HTTP_METHODS.GET, '1', '/storage/used'),
+            this._buildUrl(HTTP_METHODS.GET, '1', '/used'),
         );
 
         if (!response.ok) {
@@ -75,7 +75,7 @@ export class ApplicationsRequestService
 
     private async _getReservedStorage(): Promise<ApplicationReservedStorageResponse> {
         const response = await this._requestsInterceptorService.request(
-            this._buildUrl(HTTP_METHODS.GET, '1', '/storage/reserved'),
+            this._buildUrl(HTTP_METHODS.GET, '1', '/reserved'),
         );
 
         if (!response.ok) {
@@ -87,7 +87,7 @@ export class ApplicationsRequestService
 
     private async _getQuotaStorage(): Promise<ApplicationQuotaStorageResponse> {
         const response = await this._requestsInterceptorService.request(
-            this._buildUrl(HTTP_METHODS.GET, '1', '/storage/quota'),
+            this._buildUrl(HTTP_METHODS.GET, '1', '/quota'),
         );
 
         if (!response.ok) {
