@@ -1,5 +1,5 @@
 {
-    "name": "fsmoad-client-interceptor",
+    "name": "@mother-ofall-demos/fsmoad-client-interceptor",
     "version": "1.0.0",
     "description": "NPM library that intercepts and include all api requests typed with typescript declarations for API calls for FSMOAD api (files-api).",
     "keywords": [
@@ -38,6 +38,10 @@
         "dist",
         "src"
     ],
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org"
+    },
     "sideEffects": false,
     "scripts": {
         "build": "npm run clean && tsc --project tsconfig.build.json",
@@ -59,14 +63,12 @@
     "devDependencies": {
         "@eslint/js": "^10.0.1",
         "@types/node": "^26.6.12",
+        "concurrently": "^10.1.0",
         "eslint": "^10.17.0",
         "eslint-config-prettier": "^10.2.0",
+        "husky": "^9.1.7",
         "prettier": "^3.10.3",
         "typescript": "^6.0.3",
         "typescript-eslint": "^8.76.0"
-    },
-    "dependencies": {
-        "concurrently": "^10.1.0",
-        "husky": "^9.1.7"
     }
 }

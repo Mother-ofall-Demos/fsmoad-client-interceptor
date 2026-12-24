@@ -1,4 +1,4 @@
-# fsmoad-client-interceptor
+# @mother-ofall-demos/fsmoad-client-interceptor
 
 A TypeScript client for the FSMOAD API (files-api), using the Fetch API to manage workspaces,
 upload and retrieve files, manage upload sessions and their parts, inspect application storage,
@@ -30,7 +30,7 @@ exposed by this library.
 ## Installation
 
 ```sh
-npm install fsmoad-client-interceptor
+npm install @mother-ofall-demos/fsmoad-client-interceptor
 ```
 
 The package uses ECMAScript modules (ESM) and includes TypeScript declarations. Its declared Node.js
@@ -44,7 +44,7 @@ environment when they must remain private.
 ## Quick start
 
 ```ts
-import { FsmoadApiClient } from 'fsmoad-client-interceptor';
+import { FsmoadApiClient } from '@mother-ofall-demos/fsmoad-client-interceptor';
 
 const client = new FsmoadApiClient({
     apiKey: 'YOUR_APPLICATION_API_KEY',
@@ -264,7 +264,7 @@ Both `files.get()` and `uploads.get()` accept the following optional query field
 The API's default file status filter is `READY`; its default upload-session status filter is `created`.
 
 ```ts
-import { FSMOAD_FILE_STATUSES } from 'fsmoad-client-interceptor';
+import { FSMOAD_FILE_STATUSES } from '@mother-ofall-demos/fsmoad-client-interceptor';
 
 const files = await client.v1.files.get({
     query: {
@@ -503,7 +503,7 @@ strings.
 `uploads.get` accepts the [listing query fields](#list-and-filter-metadata) described above.
 
 ```ts
-import { FSMOAD_UPLOAD_STATUSES } from 'fsmoad-client-interceptor';
+import { FSMOAD_UPLOAD_STATUSES } from '@mother-ofall-demos/fsmoad-client-interceptor';
 
 const sessions = await client.v1.uploads.get({
     query: { page: 1, limit: 25, status: FSMOAD_UPLOAD_STATUSES.UPLOADING },
@@ -598,7 +598,7 @@ import {
     Fsmoad,
     type FsmoadFileResponse,
     type FsmoadGetFilesRequest,
-} from 'fsmoad-client-interceptor';
+} from '@mother-ofall-demos/fsmoad-client-interceptor';
 
 const filesRequest: FsmoadGetFilesRequest = { query: { page: 1, limit: 25 } };
 const fileList = await client.v1.files.get(filesRequest);
@@ -657,7 +657,7 @@ For an API error response with a JSON body, the client throws `FsmoadApiResponse
 the API's `statusCode`, `error`, `message`, and `requestId`.
 
 ```ts
-import { FsmoadApiResponseError } from 'fsmoad-client-interceptor';
+import { FsmoadApiResponseError } from '@mother-ofall-demos/fsmoad-client-interceptor';
 
 try {
     const requestedFile = await client.v1.files.get.byId({
