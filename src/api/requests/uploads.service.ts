@@ -1,5 +1,6 @@
 import type {
     CreateUploadSessionRequest,
+    GetUploadByIdRequest,
     GetUploadsRequest,
     UploadResponse,
     UploadsResponse,
@@ -10,7 +11,10 @@ import type { RequestInterceptorService } from '../request-interceptor.service.t
 import { BaseRequestService } from './base.service.ts';
 
 type UploadsCalls = {
-    get: (params?: GetUploadsRequest) => Promise<UploadsResponse>;
+    get: {
+        (params?: GetUploadsRequest): Promise<UploadsResponse>;
+        byId: (params: GetUploadByIdRequest) => Promise<UploadResponse>;
+    };
     post: (params: CreateUploadSessionRequest) => Promise<UploadResponse>;
 };
 
@@ -30,8 +34,12 @@ export class UploadsRequestService
     }
 
     public get calls(): UploadsCalls {
+        const get = Object.assign(this._getAllUploads.bind(this), {
+            byId: this._getUploadById.bind(this),
+        });
+
         return {
-            get: this._getAllUploads.bind(this),
+            get,
             post: this._createUploadSession.bind(this),
         };
     }
@@ -47,6 +55,19 @@ export class UploadsRequestService
         }
 
         return (await response.json()) as UploadsResponse;
+    }
+
+    private async _getUploadById(params: GetUploadByIdRequest): Promise<UploadResponse> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.GET, '1', '/:uploadId'),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as UploadResponse;
     }
 
     private async _createUploadSession(
