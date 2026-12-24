@@ -17,6 +17,7 @@ export type {
     ApplicationReservedStorageResponse,
     ApplicationStorageResponse,
     ApplicationUsedStorageResponse,
+    CompleteUploadSessionRequest,
     CreateUploadSessionRequest,
     CreateUploadSessionRequestBody,
     CreateUploadSessionRequestQuery,

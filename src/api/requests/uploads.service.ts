@@ -1,6 +1,8 @@
 import type {
+    CompleteUploadSessionRequest,
     CreateUploadSessionRequest,
     DeleteUploadByIdRequest,
+    FileResponse,
     GetUploadByIdRequest,
     GetUploadPartRequest,
     GetUploadsRequest,
@@ -30,7 +32,11 @@ type UploadsCalls = {
         /** Returns the Upload-Offset and Upload-Length headers without a response body. */
         byId: (params: HeadUploadByIdRequest) => Promise<Response>;
     };
-    post: (params: CreateUploadSessionRequest) => Promise<UploadResponse>;
+    post: {
+        (params: CreateUploadSessionRequest): Promise<UploadResponse>;
+        /** Completes the upload session and returns the published file metadata. */
+        complete: (params: CompleteUploadSessionRequest) => Promise<FileResponse>;
+    };
     put: {
         /** Uploads one complete part of at most 5 MiB, identified by UUID or part sign. */
         part: (params: UploadSessionPartByIdentifierRequest) => Promise<UploadChunkResponse>;
@@ -63,13 +69,16 @@ export class UploadsRequestService
         const get = Object.assign(this._getAllUploads.bind(this), {
             byId,
         });
+        const post = Object.assign(this._createUploadSession.bind(this), {
+            complete: this._completeUploadSession.bind(this),
+        });
 
         return {
             get,
             head: {
                 byId: this._headUploadById.bind(this),
             },
-            post: this._createUploadSession.bind(this),
+            post,
             put: {
                 part: this._uploadSessionPartByIdentifier.bind(this),
             },
@@ -143,6 +152,21 @@ export class UploadsRequestService
         }
 
         return (await response.json()) as UploadResponse;
+    }
+
+    private async _completeUploadSession(
+        params: CompleteUploadSessionRequest,
+    ): Promise<FileResponse> {
+        const response = await this._requestsInterceptorService.request(
+            this._buildUrl(HTTP_METHODS.POST, '1', '/:uploadId/complete'),
+            params,
+        );
+
+        if (!response.ok) {
+            throw await this._buildApiError(response);
+        }
+
+        return (await response.json()) as FileResponse;
     }
 
     private async _uploadSessionPart(

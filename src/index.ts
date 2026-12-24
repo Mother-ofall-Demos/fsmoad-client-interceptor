@@ -26,6 +26,7 @@ export type {
     ApplicationReservedStorageResponse as FsmoadApplicationReservedStorageResponse,
     ApplicationStorageResponse as FsmoadApplicationStorageResponse,
     ApplicationUsedStorageResponse as FsmoadApplicationUsedStorageResponse,
+    CompleteUploadSessionRequest as FsmoadCompleteUploadSessionRequest,
     CreateUploadSessionRequest as FsmoadCreateUploadSessionRequest,
     CreateUploadSessionRequestBody as FsmoadCreateUploadSessionRequestBody,
     CreateUploadSessionRequestQuery as FsmoadCreateUploadSessionRequestQuery,

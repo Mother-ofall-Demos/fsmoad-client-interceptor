@@ -45,6 +45,7 @@ export type {
     HealthResponse,
     HealthStatus,
 } from './health/responses/health.model.ts';
+export type { CompleteUploadSessionRequest } from './uploads/requests/complete-upload-session.model.ts';
 export type {
     CreateUploadSessionRequest,
     CreateUploadSessionRequestBody,

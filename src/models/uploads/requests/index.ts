@@ -1,3 +1,4 @@
+export type { CompleteUploadSessionRequest as CompleteUploadSession } from './complete-upload-session.model.ts';
 export type {
     CreateUploadSessionRequest as CreateUploadSession,
     CreateUploadSessionRequestBody as CreateUploadSessionBody,
