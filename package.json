@@ -1,6 +1,6 @@
 {
     "name": "@mother-ofall-demos/fsmoad-client-interceptor",
-    "version": "1.0.0",
+    "version": "0.1.0",
     "description": "NPM library that intercepts and include all api requests typed with typescript declarations for API calls for FSMOAD api (files-api).",
     "keywords": [
         "fsmoad",
