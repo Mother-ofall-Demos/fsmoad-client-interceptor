@@ -1,0 +1,105 @@
+name: Checks
+
+on:
+    workflow_call:
+        inputs:
+            cache:
+                description: Whether npm's download cache can be used
+                type: boolean
+                default: true
+            upload-package:
+                description: Retain the verified package for publishing
+                type: boolean
+                default: false
+
+permissions:
+    contents: read
+
+env:
+    HUSKY: '0'
+
+defaults:
+    run:
+        shell: bash
+
+jobs:
+    check:
+        name: Check, build and verify package
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - name: Check out source
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Set up development Node.js
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version-file: .nvmrc
+                  cache: ${{ inputs.cache && 'npm' || '' }}
+                  package-manager-cache: false
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Check TypeScript, lint and formatting
+              run: npm run check
+
+            - name: Build package
+              run: npm run build
+
+            - name: Verify packed JavaScript and TypeScript entry points
+              run: |
+                  mkdir -p "$RUNNER_TEMP/package" "$RUNNER_TEMP/consumer"
+                  npm pack --ignore-scripts --quiet --pack-destination "$RUNNER_TEMP/package"
+                  npm install --prefix "$RUNNER_TEMP/consumer" --ignore-scripts \
+                      --no-package-lock --no-audit --no-fund "$RUNNER_TEMP/package/"*.tgz
+                  cd "$RUNNER_TEMP/consumer"
+                  cat > consumer.mjs <<'JS'
+                  import assert from 'node:assert/strict';
+                  import { Fsmoad, FsmoadApiClient, FSMOAD_FILE_STATUSES } from '@mother-ofall-demos/fsmoad-client-interceptor';
+
+                  assert.equal(Fsmoad.ApiClient, FsmoadApiClient);
+                  assert.equal(FSMOAD_FILE_STATUSES.READY, 'READY');
+                  const client = new FsmoadApiClient({
+                      apiKey: 'synthetic-application-key',
+                      baseUrl: 'https://example.invalid',
+                  });
+                  assert.equal(typeof client.v1.files.get.byId.content, 'function');
+                  assert.equal(typeof client.v1.uploads.post.complete, 'function');
+                  JS
+                  node consumer.mjs
+                  cat > consumer.mts <<'TS'
+                  import { Fsmoad, FsmoadApiClient, type FsmoadGetFilesRequest } from '@mother-ofall-demos/fsmoad-client-interceptor';
+
+                  const request: FsmoadGetFilesRequest = { query: { page: 1 } };
+                  const client: Fsmoad.ApiClient = new FsmoadApiClient({
+                      apiKey: 'synthetic-application-key',
+                      baseUrl: 'https://example.invalid',
+                  });
+                  void client.v1.files.get(request);
+                  TS
+                  "$GITHUB_WORKSPACE/node_modules/.bin/tsc" --noEmit --strict \
+                      --module NodeNext --target ES2022 --lib ES2022,DOM,DOM.Iterable consumer.mts
+                  "$GITHUB_WORKSPACE/node_modules/.bin/tsc" --noEmit --strict \
+                      --module ESNext --moduleResolution Bundler --target ES2022 \
+                      --lib ES2022,DOM,DOM.Iterable consumer.mts
+
+            - name: Set up minimum supported Node.js runtime
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: '18.0.0'
+                  package-manager-cache: false
+
+            - name: Verify packed ESM on Node.js 18
+              run: node "$RUNNER_TEMP/consumer/consumer.mjs"
+
+            - name: Upload verified package
+              if: ${{ inputs.upload-package }}
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: npm-package
+                  path: ${{ runner.temp }}/package/*.tgz
+                  if-no-files-found: error
+                  retention-days: 7
