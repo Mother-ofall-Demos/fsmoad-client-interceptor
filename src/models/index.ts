@@ -16,6 +16,7 @@ export type {
     GetFileContentRequestHeaders,
 } from './files/requests/get-file-content.model.ts';
 export type { GetFilesRequest, GetFilesRequestQuery } from './files/requests/get-files.model.ts';
+export type { GetIndexResponse } from './system/responses/get-index.model.ts';
 export type {
     HeadFileContentRequest,
     HeadFileContentRequestQuery,
@@ -52,7 +53,10 @@ export type {
     CreateUploadSessionRequestQuery,
 } from './uploads/requests/create-upload-session.model.ts';
 export type { DeleteUploadByIdRequest } from './uploads/requests/delete-upload-by-id.model.ts';
-export type { GetUploadByIdRequest } from './uploads/requests/get-upload-by-id.model.ts';
+export type {
+    GetUploadByIdRequest,
+    GetUploadByIdRequestQuery,
+} from './uploads/requests/get-upload-by-id.model.ts';
 export type { GetUploadPartRequest } from './uploads/requests/get-upload-part.model.ts';
 export type {
     GetUploadsRequest,
@@ -110,5 +114,6 @@ export type {
 export * as storage from './storage/index.ts';
 export * as files from './files/index.ts';
 export * as health from './health/index.ts';
+export * as system from './system/index.ts';
 export * as uploads from './uploads/index.ts';
 export * as workspaces from './workspaces/index.ts';

@@ -1,15 +1,10 @@
-import type { FileContentDisposition } from '../../../types/files/index.ts';
+import type { GetFileContentRequestQuery as HeadFileContentRequestQuery } from './get-file-content.model.ts';
 
-export type HeadFileContentRequestQuery = {
-    /** Defaults to attachment when omitted. */
-    disposition?: FileContentDisposition;
-    /** Starting byte offset for content reads of large files. */
-    offset?: number;
-};
+export type { HeadFileContentRequestQuery };
 
-export type HeadFileContentRequest = {
+export interface HeadFileContentRequest {
     path: {
         fileId: string;
     };
     query?: HeadFileContentRequestQuery;
-};
+}

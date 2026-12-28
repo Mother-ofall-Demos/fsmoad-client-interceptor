@@ -1,16 +1,16 @@
-export type UpdateWorkspaceSlugRequestBody = {
+export interface UpdateWorkspaceSlugRequestBody {
     slug: string;
-};
+}
 
-export type UpdateWorkspaceSlugRequestQuery = {
+export interface UpdateWorkspaceSlugRequestQuery {
     /** Retry a duplicate slug with a suffix of four digits. Defaults to false. */
     autoConfigure?: boolean;
-};
+}
 
-export type UpdateWorkspaceSlugRequest = {
+export interface UpdateWorkspaceSlugRequest {
     path: {
         workspaceId: string;
     };
     body: UpdateWorkspaceSlugRequestBody;
     query?: UpdateWorkspaceSlugRequestQuery;
-};
+}

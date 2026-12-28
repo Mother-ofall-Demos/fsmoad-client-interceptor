@@ -1,5 +1,5 @@
-export type CompleteUploadSessionRequest = {
+export interface CompleteUploadSessionRequest {
     path: {
         uploadId: string;
     };
-};
+}

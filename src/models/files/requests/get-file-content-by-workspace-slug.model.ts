@@ -3,7 +3,7 @@ import type {
     GetFileContentRequestQuery,
 } from './get-file-content.model.ts';
 
-export type GetFileContentByWorkspaceSlugRequest = {
+export interface GetFileContentByWorkspaceSlugRequest {
     path: {
         workspaceSlug: string;
         /** Omit to search across namespaces. Multiple matches return a conflict. */
@@ -13,4 +13,4 @@ export type GetFileContentByWorkspaceSlugRequest = {
     };
     query?: GetFileContentRequestQuery;
     headers?: GetFileContentRequestHeaders;
-};
+}
