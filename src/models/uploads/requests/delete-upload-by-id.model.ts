@@ -1,5 +1,5 @@
-export type DeleteUploadByIdRequest = {
+export interface DeleteUploadByIdRequest {
     path: {
         uploadId: string;
     };
-};
+}

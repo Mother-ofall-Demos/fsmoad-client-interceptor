@@ -1,5 +1,5 @@
-export type HeadUploadByIdRequest = {
+export interface HeadUploadByIdRequest {
     path: {
         uploadId: string;
     };
-};
+}
