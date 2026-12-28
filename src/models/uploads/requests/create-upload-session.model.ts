@@ -1,5 +1,6 @@
 import type { JsonValue } from '../../json-value.model.ts';
 
+/** Each application may have up to 16 outstanding sessions, including empty uploads. */
 export type CreateUploadSessionRequestBody = {
     workspaceId: string;
     name: string;
