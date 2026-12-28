@@ -1,7 +1,7 @@
-export type GetWorkspaceSlugExistsRequestQuery = {
+export interface GetWorkspaceSlugExistsRequestQuery {
     slug: string;
-};
+}
 
-export type GetWorkspaceSlugExistsRequest = {
+export interface GetWorkspaceSlugExistsRequest {
     query: GetWorkspaceSlugExistsRequestQuery;
-};
+}

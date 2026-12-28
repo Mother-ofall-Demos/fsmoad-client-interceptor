@@ -1,7 +1,7 @@
-export type GetWorkspaceNameExistsRequestQuery = {
+export interface GetWorkspaceNameExistsRequestQuery {
     name: string;
-};
+}
 
-export type GetWorkspaceNameExistsRequest = {
+export interface GetWorkspaceNameExistsRequest {
     query: GetWorkspaceNameExistsRequestQuery;
-};
+}
