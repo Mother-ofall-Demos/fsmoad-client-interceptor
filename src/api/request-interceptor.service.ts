@@ -98,11 +98,7 @@ export class RequestInterceptorService {
         ) {
             if (params.body instanceof FormData) {
                 body = params.body;
-            } else if (
-                params.body instanceof Blob ||
-                params.body instanceof ArrayBuffer ||
-                ArrayBuffer.isView(params.body)
-            ) {
+            } else if (this._isBinaryBody(params.body)) {
                 body = params.body;
                 if (!headers.has('Content-Type')) {
                     headers.set('Content-Type', 'application/octet-stream');
@@ -121,6 +117,10 @@ export class RequestInterceptorService {
             body,
             signal: AbortSignal.timeout(this._timeoutMs),
         });
+    }
+
+    private _isBinaryBody(body: object): body is Blob | BufferSource {
+        return body instanceof Blob || body instanceof ArrayBuffer || ArrayBuffer.isView(body);
     }
 
     private _buildUrl(url: string, params?: RequestParams): URL {
