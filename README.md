@@ -124,6 +124,9 @@ Types describe the API contract at compile time. The client does not perform run
 validation of JSON responses. Each method sends one HTTP request; applications control pagination,
 retry scheduling, part selection, upload completion, and consumption of download bodies.
 
+Use `client.v1.get()` to retrieve the API index message from `GET /v1`. It returns a
+`GetIndexResponse` with a string `message` field.
+
 ## Workspaces
 
 Workspaces group files within the authenticated application. A workspace contains `id`, `title`,
@@ -222,6 +225,8 @@ await client.v1.workspaces.delete({
 ```
 
 Using `force: true` permanently deletes the workspace's files. Successful deletion returns no body.
+Any upload session referencing the workspace blocks deletion with HTTP `409`, including completed
+and aborted sessions.
 
 ## Files
 
@@ -344,14 +349,15 @@ Download bodies remain unread until the caller consumes them. Use native `Respon
 as `arrayBuffer()`, `blob()`, or `text()`, or consume its `body` stream. HEAD requests return headers
 without file bytes.
 
-GET content methods also accept `headers.range` in the API's `initial-last` or `initial-` format,
-for example `0-1023` or `0-`, without a `bytes=` prefix. A range is required for files larger than
-5 MiB. An open-ended range selects up to 5 MiB, capped at the file end.
+GET content methods accept a single `headers.range` of up to 5 MiB. Use `bytes=0-1023` for an
+inclusive range, `bytes=1024-` for an open-ended read, or `bytes=-512` for the last 512 bytes.
+The legacy forms `0-1023` and `0-` are deprecated. Files larger than 5 MiB require a range or
+`query.offset`. The range takes precedence when both are supplied.
 
 ```ts
 const rangeResponse = await client.v1.files.get.byId.content({
     path: { fileId: 'YOUR_FILE_UUID' },
-    headers: { range: '0-1023' },
+    headers: { range: 'bytes=0-1023' },
 });
 const rangeBytes = new Uint8Array(await rangeResponse.arrayBuffer());
 ```
@@ -437,6 +443,7 @@ All method names in this table are relative to `client.v1.uploads`.
 ### Create, upload, and complete a session
 
 Creation requires `workspaceId`, `name`, `namespace`, `mimeType`, and `totalSizeBytes` in the body.
+Each application may have up to 16 outstanding sessions, including empty uploads.
 `totalSizeBytes` accepts a number or a decimal string; use a string for exact large values.
 Optional JSON `metadata` defaults to an empty object. The optional `query.autoConfigName` flag
 defaults to `false` and enables a four-digit suffix for conflicting names.
@@ -511,17 +518,25 @@ const sessions = await client.v1.uploads.get({
 
 const sessionDetails = await client.v1.uploads.get.byId({
     path: { uploadId: 'YOUR_UPLOAD_UUID' },
+    query: { page: 1 },
 });
+console.log(sessionDetails.fileChunks, sessionDetails.partsPagination);
 
 const progress = await client.v1.uploads.head.byId({
     path: { uploadId: 'YOUR_UPLOAD_UUID' },
 });
 console.log(progress.headers.get('Upload-Offset'));
+console.log(progress.headers.get('Upload-Committed-Bytes'));
 console.log(progress.headers.get('Upload-Length'));
 ```
 
-The HEAD endpoint exposes the committed byte count as `Upload-Offset`, the total size as
-`Upload-Length`, and `Cache-Control: no-store`. Native `headers.get` returns a string or `null`.
+`uploads.get.byId` returns up to 100 parts per page in part-number order. The optional
+`query.page` defaults to 1. When present, `partsPagination` describes the pages of `fileChunks`.
+
+The HEAD endpoint returns `Upload-Offset` for the next PATCH, or `Upload-Length` when all parts
+are complete. `Upload-Committed-Bytes` counts all committed bytes, including out-of-order parts.
+`Upload-Length` is the declared total size. The response includes `Cache-Control: no-store`.
+Native `headers.get` returns a string or `null`.
 
 ### Retrieve part bytes or cancel an upload
 
@@ -608,7 +623,7 @@ const namespacedRequest: Fsmoad.GetFilesRequest = filesRequest;
 const resourceRequest: Fsmoad.models.files.requests.GetFiles = namespacedRequest;
 ```
 
-Resource namespaces under `Fsmoad.models` include `storage`, `health`, `workspaces`, `files`,
+Resource namespaces under `Fsmoad.models` include `system`, `storage`, `health`, `workspaces`, `files`,
 and `uploads`, with request and/or response barrels. For example,
 `Fsmoad.models.uploads.requests.CompleteUploadSession` aliases `Fsmoad.CompleteUploadSessionRequest`.
 Error classes and constants are also available under `Fsmoad.errors.exceptions` and

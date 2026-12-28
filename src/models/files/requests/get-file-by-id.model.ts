@@ -1,5 +1,5 @@
-export type GetFileByIdRequest = {
+export interface GetFileByIdRequest {
     path: {
         fileId: string;
     };
-};
+}

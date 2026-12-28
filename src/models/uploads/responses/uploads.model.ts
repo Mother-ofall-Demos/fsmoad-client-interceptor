@@ -20,6 +20,8 @@ export interface UploadResponse {
     workspace: WorkspaceResponse | null;
     lastChunkUploaded: UploadChunkResponse | null;
     fileChunks: UploadChunkResponse[];
+    /** Pagination for fileChunks when supplied by the API. */
+    partsPagination?: PaginationMetadata;
 }
 
 export interface UploadsResponse {

@@ -1,5 +1,5 @@
-export type RestoreFileByIdRequest = {
+export interface RestoreFileByIdRequest {
     path: {
         fileId: string;
     };
-};
+}

@@ -1,11 +1,11 @@
-export type UpdateFileWorkspaceRequestBody = {
+export interface UpdateFileWorkspaceRequestBody {
     currentWorkspace: string;
     newWorkspace: string;
-};
+}
 
-export type UpdateFileWorkspaceRequest = {
+export interface UpdateFileWorkspaceRequest {
     path: {
         fileId: string;
     };
     body: UpdateFileWorkspaceRequestBody;
-};
+}

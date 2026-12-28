@@ -1,6 +1,6 @@
 import type { UploadStatus } from '../../../types/uploads/index.ts';
 
-export type GetUploadsRequestQuery = {
+export interface GetUploadsRequestQuery {
     page?: number;
     limit?: number;
     /** Sort fields in priority order, for example createdAt:DESC,id:ASC. */
@@ -12,8 +12,8 @@ export type GetUploadsRequestQuery = {
     extension?: string;
     /** Defaults to created when omitted. */
     status?: UploadStatus;
-};
+}
 
-export type GetUploadsRequest = {
+export interface GetUploadsRequest {
     query?: GetUploadsRequestQuery;
-};
+}

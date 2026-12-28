@@ -3,11 +3,11 @@ import type {
     GetFileContentRequestQuery,
 } from './get-file-content.model.ts';
 
-export type GetFileContentByWorkspaceIdRequest = {
+export interface GetFileContentByWorkspaceIdRequest {
     path: {
         workspaceId: string;
         fileId: string;
     };
     query?: GetFileContentRequestQuery;
     headers?: GetFileContentRequestHeaders;
-};
+}

@@ -1,6 +1,6 @@
 import type { FileStatus } from '../../../types/files/index.ts';
 
-export type GetFilesRequestQuery = {
+export interface GetFilesRequestQuery {
     page?: number;
     limit?: number;
     /** Sort fields in priority order, for example createdAt:DESC,id:ASC. */
@@ -12,8 +12,8 @@ export type GetFilesRequestQuery = {
     extension?: string;
     /** Defaults to READY when omitted. */
     status?: FileStatus;
-};
+}
 
-export type GetFilesRequest = {
+export interface GetFilesRequest {
     query?: GetFilesRequestQuery;
-};
+}

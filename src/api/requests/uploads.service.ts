@@ -29,7 +29,7 @@ type UploadsCalls = {
         };
     };
     head: {
-        /** Returns the Upload-Offset and Upload-Length headers without a response body. */
+        /** Returns Upload-Offset, Upload-Committed-Bytes and Upload-Length without a body. */
         byId: (params: HeadUploadByIdRequest) => Promise<Response>;
     };
     post: {

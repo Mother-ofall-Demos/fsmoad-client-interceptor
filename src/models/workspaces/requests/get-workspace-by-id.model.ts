@@ -1,5 +1,5 @@
-export type GetWorkspaceByIdRequest = {
+export interface GetWorkspaceByIdRequest {
     path: {
         workspaceId: string;
     };
-};
+}
