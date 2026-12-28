@@ -1,10 +1,10 @@
-import type { GetFileContentRequestQuery } from './get-file-content.model.ts';
+import type { GetFileContentRequestQuery as HeadFileContentRequestQuery } from './get-file-content.model.ts';
 
-export type HeadFileContentRequestQuery = GetFileContentRequestQuery;
+export type { HeadFileContentRequestQuery };
 
-export type HeadFileContentRequest = {
+export interface HeadFileContentRequest {
     path: {
         fileId: string;
     };
     query?: HeadFileContentRequestQuery;
-};
+}
